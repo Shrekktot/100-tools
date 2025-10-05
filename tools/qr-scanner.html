@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Scanner - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="qr-scanner">
+      <div class="container">
+        <h2>QR Code Scanner</h2>
+        <p>
+          Upload an image containing a QR code to scan and decode its content.
+        </p>
+
+        <div class="upload-area" id="uploadArea" style="margin-bottom: 2rem;">
+          <label for="imageUpload" class="file-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Upload Image to Scan</h3>
+            <p>Click to browse or drag and drop your image here</p>
+            <p>Supports JPG, PNG, and WebP formats</p>
+          </label>
+          <input type="file" id="imageUpload" accept="image/*" style="display: none;" />
+        </div>
+
+        <div class="result-container" style="display: flex; flex-direction: row; gap: 2rem; margin-bottom: 2rem;">
+          <div class="image-preview" style="flex: 1; text-align: center; display: none;">
+            <h3>Uploaded Image</h3>
+            <img id="uploadedImage" src="" alt="Uploaded"
+              style="max-width: 100%; border: 2px solid #ddd; border-radius: 6px;" />
+          </div>
+
+          <div class="scanner-result"
+            style="flex: 1; background: #f0f8ff; border: 1px solid #b3d9ff; border-radius: 6px; padding: 1.5rem; text-align: center;">
+            <h3 style="color: #444; margin-bottom: 1rem;">Scan Result</h3>
+            <div style="position: relative; display: inline-block; width: 100%;">
+              <a id="resultLink" href="#" target="_blank" rel="noopener noreferrer"
+                style="display: block; word-break: break-word; padding: 1rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; background: #fff; min-height: 80px; text-decoration: none; color: #444; transition: color 0.3s ease, text-decoration 0.3s ease;"
+                onmouseover="this.style.color='blue'; this.style.textDecoration='underline';"
+                onmouseout="this.style.color='#444'; this.style.textDecoration='none';"></a>
+              <button id="copyBtn" title="Copy to clipboard"
+                style="position: absolute; top: 8px; right: 8px; background: none; border: none; cursor: pointer; color: #444; font-size: 1.2rem; padding: 0;">
+                <i class="far fa-copy"></i>
+              </button>
+            </div>
+            <p style="color: #666; margin-top: 0.5rem;">Click the link to open or the copy icon to copy the URL.</p>
+          </div>
+        </div>
+
+        <div id="status"></div>
+
+        <div class="scanner-info"
+          style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 1.5rem; text-align: center; margin-top: 2rem;">
+          <h3 style="color: #444; margin-bottom: 1rem;">How it works</h3>
+          <p style="color: #666; margin-bottom: 0.5rem;">Upload an image containing a QR code.</p>
+          <p style="color: #666;">The decoded text or URL will be displayed in the result area.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script>
+    // DOM Elements
+    const fileInput = document.getElementById("imageUpload");
+    const resultLink = document.getElementById("resultLink");
+    const copyBtn = document.getElementById("copyBtn");
+    const status = document.getElementById("status");
+    const uploadArea = document.getElementById("uploadArea");
+    const uploadedImage = document.getElementById("uploadedImage");
+    const imagePreview = document.querySelector('.image-preview');
+    const fileLabel = document.querySelector(".file-label");
+
+    // File input change handler
+    fileInput.addEventListener("change", function () {
+      if (this.files && this.files[0]) {
+        const file = this.files[0];
+
+        // Validate file type
+        if (!file.type.match("image.*")) {
+          showStatus(
+            "Please select a valid image file (JPG, PNG, etc.)",
+            "error"
+          );
+          return;
+        }
+
+        // Validate file size (max 10MB)
+        if (file.size > 10 * 1024 * 1024) {
+          showStatus(
+            "File size too large. Please select an image under 10MB.",
+            "error"
+          );
+          return;
+        }
+
+        // Display file name
+        fileLabel.querySelector("h3").textContent = file.name;
+        fileLabel.querySelector("p").textContent = `Size: ${(
+          file.size /
+          1024 /
+          1024
+        ).toFixed(2)} MB`;
+
+        // Display original image preview
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          uploadedImage.src = e.target.result;
+          imagePreview.style.display = "block";
+          showStatus("Scanning for QR code...", "processing");
+
+          // Scan for QR code
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            ctx.drawImage(img, 0, 0);
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(imageData.data, imageData.width, imageData.height);
+            if (code) {
+              // Set link href and text
+              resultLink.href = code.data.startsWith('http') ? code.data : '#';
+              resultLink.textContent = code.data;
+              showStatus("QR code scanned successfully!", "success");
+            } else {
+              showStatus("No QR code found in the image.", "error");
+              resultLink.href = '#';
+              resultLink.textContent = '';
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Drag and drop functionality
+    ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, highlight, false);
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight() {
+      uploadArea.classList.add("highlight");
+    }
+
+    function unhighlight() {
+      uploadArea.classList.remove("highlight");
+    }
+
+    uploadArea.addEventListener("drop", handleDrop, false);
+
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      fileInput.files = files;
+
+      // Trigger change event
+      const event = new Event("change");
+      fileInput.dispatchEvent(event);
+    }
+
+    // Copy button functionality
+    copyBtn.addEventListener("click", function () {
+      const text = resultLink.textContent;
+      if (text) {
+        navigator.clipboard.writeText(text).then(function () {
+          showStatus("Text copied to clipboard!", "success");
+        }).catch(function (err) {
+          console.error('Failed to copy: ', err);
+          showStatus("Failed to copy text.", "error");
+        });
+      }
+    });
+
+    // Show copy button when result is available
+    const observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        if (result.value.trim() !== "") {
+          copyBtn.style.display = "inline-block";
+        } else {
+          copyBtn.style.display = "none";
+        }
+      });
+    });
+    observer.observe(result, { characterData: true, subtree: true });
+
+    // Helper function to show status messages
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = "";
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+  </script>
+</body>
+
+</html>

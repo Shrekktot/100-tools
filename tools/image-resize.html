@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Resizer - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="image-resize">
+      <div class="container">
+        <h2>Image Resizer Tool</h2>
+        <p>
+          Resize your images to specific dimensions. Perfect for social media, web optimization, and custom
+          requirements.
+        </p>
+
+        <div class="upload-area" id="uploadArea">
+          <label for="imageInput" class="file-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Upload Your Image</h3>
+            <p>Click to browse or drag and drop your image here</p>
+            <p>Supports JPG, PNG, and WebP formats</p>
+          </label>
+          <input type="file" id="imageInput" accept="image/*" />
+        </div>
+
+        <div class="resize-controls" style="margin-bottom: 2rem; text-align: center;">
+          <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <label for="widthInput" style="font-weight: 500; color: #444; margin-bottom: 0.5rem;">Width (px)</label>
+              <input type="number" id="widthInput" min="1" max="5000" placeholder="Width"
+                style="width: 100px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <label for="heightInput" style="font-weight: 500; color: #444; margin-bottom: 0.5rem;">Height (px)</label>
+              <input type="number" id="heightInput" min="1" max="5000" placeholder="Height"
+                style="width: 100px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+          </div>
+          <label style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+            <input type="checkbox" id="maintainAspectRatio" checked>
+            <span style="font-weight: 500; color: #444;">Maintain aspect ratio</span>
+          </label>
+          <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Enter new dimensions and click resize. Leave
+            one field empty to auto-calculate based on aspect ratio.</p>
+          <button id="resizeBtn" class="btn" disabled style="margin-top: 1rem;">
+            <i class="fas fa-expand"></i> Resize Image
+          </button>
+        </div>
+
+        <div class="result-area">
+          <div class="image-container">
+            <h3>Original Image</h3>
+            <div class="placeholder" id="originalPlaceholder">
+              <i class="fas fa-image"></i>
+              <p>Original image will appear here</p>
+            </div>
+            <img id="originalImage" src="" alt="Original" style="display: none" />
+            <p id="originalDimensions" style="color: #666; font-size: 0.9rem;"></p>
+            <p id="originalSize" style="color: #666; font-size: 0.9rem;"></p>
+          </div>
+          <div class="image-container">
+            <h3>Resized Image</h3>
+            <div class="placeholder" id="resizedPlaceholder">
+              <i class="fas fa-expand"></i>
+              <p>Resized image will appear here</p>
+            </div>
+            <img id="resizedImage" src="" alt="Resized" style="display: none" />
+            <p id="resizedDimensions" style="color: #666; font-size: 0.9rem;"></p>
+            <p id="resizedSize" style="color: #666; font-size: 0.9rem;"></p>
+            <a id="downloadLink" href="" download="resized-image.jpg" style="display: none" class="btn">
+              <i class="fas fa-download"></i> Download Resized Image
+            </a>
+          </div>
+        </div>
+
+        <div id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // DOM Elements
+    const fileInput = document.getElementById("imageInput");
+    const resizeBtn = document.getElementById("resizeBtn");
+    const widthInput = document.getElementById("widthInput");
+    const heightInput = document.getElementById("heightInput");
+    const maintainAspectRatio = document.getElementById("maintainAspectRatio");
+    const originalImage = document.getElementById("originalImage");
+    const resizedImage = document.getElementById("resizedImage");
+    const downloadLink = document.getElementById("downloadLink");
+    const status = document.getElementById("status");
+    const uploadArea = document.getElementById("uploadArea");
+    const originalPlaceholder = document.getElementById("originalPlaceholder");
+    const resizedPlaceholder = document.getElementById("resizedPlaceholder");
+    const fileLabel = document.querySelector(".file-label");
+    const originalDimensions = document.getElementById("originalDimensions");
+    const originalSize = document.getElementById("originalSize");
+    const resizedDimensions = document.getElementById("resizedDimensions");
+    const resizedSize = document.getElementById("resizedSize");
+
+    let originalFile = null;
+    let originalWidth = 0;
+    let originalHeight = 0;
+
+    // Input change handlers for auto-calculation
+    widthInput.addEventListener("input", function () {
+      if (maintainAspectRatio.checked && originalWidth && originalHeight) {
+        const newWidth = parseInt(this.value);
+        if (!isNaN(newWidth)) {
+          heightInput.value = Math.round((newWidth / originalWidth) * originalHeight);
+        }
+      }
+    });
+
+    heightInput.addEventListener("input", function () {
+      if (maintainAspectRatio.checked && originalWidth && originalHeight) {
+        const newHeight = parseInt(this.value);
+        if (!isNaN(newHeight)) {
+          widthInput.value = Math.round((newHeight / originalHeight) * originalWidth);
+        }
+      }
+    });
+
+    // File input change handler
+    fileInput.addEventListener("change", function () {
+      if (this.files && this.files[0]) {
+        const file = this.files[0];
+        originalFile = file;
+
+        // Validate file type
+        if (!file.type.match("image.*")) {
+          showStatus("Please select a valid image file (JPG, PNG, WebP, etc.)", "error");
+          return;
+        }
+
+        // Validate file size (max 50MB)
+        if (file.size > 50 * 1024 * 1024) {
+          showStatus("File size too large. Please select an image under 50MB.", "error");
+          return;
+        }
+
+        // Display file name and size
+        fileLabel.querySelector("h3").textContent = file.name;
+        fileLabel.querySelector("p").textContent = `Size: ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+
+        // Enable resize button
+        resizeBtn.disabled = false;
+
+        // Display original image preview and get dimensions
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            originalWidth = img.width;
+            originalHeight = img.height;
+            originalImage.src = e.target.result;
+            originalImage.style.display = "block";
+            originalPlaceholder.style.display = "none";
+            originalDimensions.textContent = `Dimensions: ${originalWidth} x ${originalHeight} px`;
+            originalSize.textContent = `Size: ${(file.size / 1024).toFixed(2)} KB`;
+
+            // Set default values
+            widthInput.value = originalWidth;
+            heightInput.value = originalHeight;
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+
+        // Hide resized image
+        resizedImage.style.display = "none";
+        resizedPlaceholder.style.display = "flex";
+        resizedDimensions.textContent = "";
+        resizedSize.textContent = "";
+        downloadLink.style.display = "none";
+
+        showStatus("Image loaded! Adjust dimensions and click resize.", "success");
+      }
+    });
+
+    // Drag and drop functionality
+    ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, highlight, false);
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight() {
+      uploadArea.classList.add("highlight");
+    }
+
+    function unhighlight() {
+      uploadArea.classList.remove("highlight");
+    }
+
+    uploadArea.addEventListener("drop", handleDrop, false);
+
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      fileInput.files = files;
+
+      // Trigger change event
+      const event = new Event("change");
+      fileInput.dispatchEvent(event);
+    }
+
+    // Resize button handler
+    resizeBtn.addEventListener("click", async () => {
+      if (!originalFile) {
+        showStatus("Please select an image file.", "error");
+        return;
+      }
+
+      const newWidth = parseInt(widthInput.value);
+      const newHeight = parseInt(heightInput.value);
+
+      if (!newWidth || !newHeight || newWidth < 1 || newHeight < 1) {
+        showStatus("Please enter valid width and height values.", "error");
+        return;
+      }
+
+      if (newWidth > 5000 || newHeight > 5000) {
+        showStatus("Maximum dimension is 5000px. Please reduce the size.", "error");
+        return;
+      }
+
+      showStatus("Resizing image...", "processing");
+      resizeBtn.disabled = true;
+      resizeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Resizing...';
+
+      try {
+        const resizedBlob = await resizeImage(originalFile, newWidth, newHeight);
+        const resizedUrl = URL.createObjectURL(resizedBlob);
+
+        // Display resized image
+        resizedImage.src = resizedUrl;
+        resizedImage.style.display = "block";
+        resizedPlaceholder.style.display = "none";
+
+        // Show dimensions and sizes
+        resizedDimensions.textContent = `Dimensions: ${newWidth} x ${newHeight} px`;
+        resizedSize.textContent = `Size: ${(resizedBlob.size / 1024).toFixed(2)} KB`;
+
+        // Set up download link
+        downloadLink.href = resizedUrl;
+        downloadLink.style.display = "inline-block";
+
+        // Determine file extension based on original
+        const originalExt = originalFile.name.split('.').pop().toLowerCase();
+        let downloadName = `resized-image.${originalExt}`;
+        if (originalExt === 'png') {
+          downloadName = 'resized-image.jpg'; // Canvas toBlob defaults to JPEG for PNG input
+        }
+        downloadLink.download = downloadName;
+
+        showStatus("Image resized successfully!", "success");
+      } catch (error) {
+        showStatus("Error resizing image: " + error.message, "error");
+      } finally {
+        resizeBtn.disabled = false;
+        resizeBtn.innerHTML = '<i class="fas fa-expand"></i> Resize Image';
+      }
+    });
+
+    // Resize image function using Canvas
+    function resizeImage(file, newWidth, newHeight) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+
+          // Set canvas size to new dimensions
+          canvas.width = newWidth;
+          canvas.height = newHeight;
+
+          // Draw image to canvas with new size
+          ctx.drawImage(img, 0, 0, newWidth, newHeight);
+
+          // Convert to blob
+          canvas.toBlob(resolve, 'image/jpeg', 0.9);
+        };
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    // Helper function to show status messages
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = "";
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+  </script>
+</body>
+
+</html>

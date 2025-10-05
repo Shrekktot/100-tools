@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gantt Chart Generator - Justin Robles</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <style>
+    .gantt-chart {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .chart-container {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      padding: 2.5rem;
+    }
+
+    .task {
+      stroke-width: 1px;
+    }
+
+    .axis text {
+      font-size: 12px;
+      fill: #666;
+    }
+
+    .axis path,
+    .axis line {
+      fill: none;
+      stroke: #ddd;
+      shape-rendering: crispEdges;
+    }
+
+    .task-label {
+      font-size: 12px;
+      fill: white;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    .task.selected {
+      stroke: #000;
+      stroke-width: 3px;
+    }
+
+    .today-line {
+      stroke: #ff0000;
+      stroke-width: 2px;
+    }
+
+    .save-load {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #fafafa;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 14px;
+      color: #45a049;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn:hover {
+      background: #f0f0f0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .btn i {
+      margin-right: 4px;
+      color: #45a049;
+    }
+
+    .task-form-section {
+      margin-top: 2rem;
+    }
+
+    .task-form-section h3 {
+      margin-bottom: 1rem;
+      color: #333;
+      font-size: 1.5rem;
+    }
+
+    .task-form {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      flex: none;
+      width: 100%;
+    }
+
+    .form-group label {
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .form-group input {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .form-group input[type="color"] {
+      width: 60px;
+      height: 40px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: none;
+    }
+
+    .form-group input[type="color"]:hover {
+      border-color: #bbb;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group input[type="color"]:focus {
+      outline: none;
+      border-color: #4caf50;
+      box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        flex-direction: column;
+      }
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background-color: #ffffff;
+      margin: 10% auto;
+      padding: 0;
+      border: none;
+      width: 90%;
+      max-width: 520px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transform: translateY(-20px);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-bottom: 1px solid #dee2e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      color: #495057;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .close {
+      color: #6c757d;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      background: none;
+      border: none;
+      padding: 4px;
+      border-radius: 4px;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: #495057;
+      background-color: rgba(108, 117, 125, 0.1);
+    }
+
+    .btn-danger {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-danger:hover {
+      background-color: #c82333;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="bg-remover.html#about">About</a></li>
+        <li><a href="bg-remover.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="gantt-chart">
+      <div id="notification" class="notification" style="display: none;"></div>
+      <div class="container chart-container">
+        <h2>Gantt Chart Generator</h2>
+        <p>
+          Create and visualize project timelines with our interactive Gantt
+          chart tool.
+        </p>
+        <div class="task-management">
+          <section class="project-controls">
+            <h3>Project Management</h3>
+            <div class="save-load">
+              <button class="btn" id="undo-btn" title="Undo"><i class="fas fa-undo"></i></button>
+              <button class="btn" id="redo-btn" title="Redo"><i class="fas fa-redo"></i></button>
+              <button class="btn" id="add-task-open-btn" title="Add Task"><i class="fas fa-plus"></i></button>
+              <button class="btn" id="save-btn" title="Save Project"><i class="fas fa-save"></i></button>
+              <button class="btn" id="load-btn" title="Load Project"><i class="fas fa-folder-open"></i></button>
+              <button class="btn" id="export-btn" title="Export as PNG"><i class="fas fa-download"></i></button>
+              <button class="btn" id="settings-btn" title="Settings"><i class="fas fa-cog"></i></button>
+            </div>
+            <style>
+              /* Modal content styling */
+              #settings-modal {
+                font-family: Arial, sans-serif;
+                resize: both;
+                overflow: auto;
+                min-width: 440px;
+                min-height: 665px;
+                max-width: 90vw;
+                max-height: 90vh;
+              }
+
+              #settings-modal h3 {
+                margin-top: 0;
+                margin-bottom: 1rem;
+                font-size: 1.5rem;
+                text-align: center;
+              }
+
+              #settings-modal label {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 1rem;
+              }
+
+              #settings-modal select {
+                padding: 0.3rem;
+                font-size: 1rem;
+                border-radius: 4px;
+                border: 1px solid #ccc;
+              }
+
+              /* Switch styling */
+              .switch {
+                position: relative;
+                display: inline-block;
+                width: 40px;
+                height: 20px;
+              }
+
+              .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+              }
+
+              .slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #ccc;
+                transition: 0.4s;
+                border-radius: 20px;
+              }
+
+              .slider:before {
+                position: absolute;
+                content: "";
+                height: 16px;
+                width: 16px;
+                left: 2px;
+                bottom: 2px;
+                background-color: white;
+                transition: 0.4s;
+                border-radius: 50%;
+              }
+
+              input:checked+.slider {
+                background-color: #4caf50;
+              }
+
+              input:checked+.slider:before {
+                transform: translateX(20px);
+              }
+
+              #close-settings {
+                margin-top: 1rem;
+                padding: 0.5rem 1rem;
+                width: 100%;
+                font-size: 1rem;
+                background-color: #4caf50;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+              }
+
+              #close-settings:hover {
+                background-color: #45a049;
+              }
+
+              .drag-handle {
+                height: 20px;
+                background: #f0f0f0;
+                cursor: move;
+                border-bottom: 1px solid #ccc;
+                border-radius: 8px 8px 0 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+                color: #666;
+              }
+
+              .drag-handle::before {
+                content: "⋮⋮";
+                font-size: 14px;
+              }
+            </style>
+            <div class="settings" id="settings-modal"
+              style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); padding: 2rem; z-index: 1000; width: 500px; flex-direction: column; gap: 1.3rem; justify-content: space-around; opacity: 0; transition: opacity 0.3s ease;">
+              <div class="drag-handle"></div>
+              <h3>Settings</h3>
+              <label for="date-format">Date Format:
+                <select id="date-format">
+                  <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                  <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                  <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                </select>
+              </label>
+              <label for="show-legend">Show Legend
+                <label class="switch">
+                  <input type="checkbox" id="show-legend" />
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <label for="show-dates-in-legend">Show Dates in Legend
+                <label class="switch">
+                  <input type="checkbox" id="show-dates-in-legend" />
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <label for="show-percentage-in-legend">Show Percentage in Legend
+                <label class="switch">
+                  <input type="checkbox" id="show-percentage-in-legend" />
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <label for="toggle-task-dates">Show only task dates
+                <label class="switch">
+                  <input type="checkbox" id="toggle-task-dates" />
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <h4>Chart Appearance</h4>
+              <label for="chart-bg-color">Chart Background Color:
+                <input type="color" id="chart-bg-color" value="#ffffff" />
+              </label>
+              <label for="task-font-size">Task Label Font Size:
+                <input type="number" id="task-font-size" min="8" max="24" value="12" />
+              </label>
+              <label for="show-grid">Show Grid
+                <label class="switch">
+                  <input type="checkbox" id="show-grid" checked />
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <button id="close-settings">Close</button>
+            </div>
+          </section>
+          <!-- Remove the task form section from here as it will be moved to modal -->
+          <!-- <section class="task-form-section">
+            <h3>Add/Edit Task</h3>
+            <form class="task-form" id="task-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="task-name"><i class="fas fa-tasks"></i> Task Name</label>
+                  <input type="text" id="task-name" required>
+                </div>
+                <div class="form-group">
+                  <label for="color"><i class="fas fa-palette"></i> Color</label>
+                  <input type="color" id="color" value="#4caf50" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="start-date"><i class="fas fa-calendar-alt"></i> Start Date</label>
+                  <input type="date" id="start-date" required>
+                </div>
+                <div class="form-group">
+                  <label for="end-date"><i class="fas fa-calendar-check"></i> End Date</label>
+                  <input type="date" id="end-date" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full-width">
+                  <label for="progress"><i class="fas fa-chart-line"></i> Progress (%)</label>
+                  <input type="number" id="progress" min="0" max="100" value="0">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn" id="add-task-btn">Add Task</button>
+                <button type="button" class="btn btn-danger" id="delete-task-btn" style="display: none;">Delete Task</button>
+              </div>
+            </form>
+          </section> -->
+        </div>
+        <div id="gantt-chart"></div>
+      </div>
+    </section>
+
+    <!-- Modal for Add/Edit Task -->
+    <div id="task-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Add Task</h3>
+          <span class="close" id="close-task-modal">&times;</span>
+        </div>
+        <form class="task-form" id="task-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-name"><i class="fas fa-tasks"></i> Task Name</label>
+              <input type="text" id="task-name" required>
+            </div>
+            <div class="form-group">
+              <label for="color"><i class="fas fa-palette"></i> Color</label>
+              <input type="color" id="color" value="#4caf50" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="start-date"><i class="fas fa-calendar-alt"></i> Start Date</label>
+              <input type="date" id="start-date" required>
+            </div>
+            <div class="form-group">
+              <label for="end-date"><i class="fas fa-calendar-check"></i> End Date</label>
+              <input type="date" id="end-date" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="progress"><i class="fas fa-chart-line"></i> Progress (%)</label>
+              <input type="number" id="progress" min="0" max="100" value="0">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="add-task-btn">Add Task</button>
+            <button type="button" class="btn btn-danger" id="delete-task-btn" style="display: none;">Delete
+              Task</button>
+            <button type="button" class="btn" id="cancel-task-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+  <script>
+    let tasks = [
+      {
+        task: "Task 1",
+        start: new Date("2023-01-01"),
+        end: new Date("2023-01-10"),
+        progress: 50,
+        color: "#4caf50"
+      },
+      {
+        task: "Task 2",
+        start: new Date("2023-01-05"),
+        end: new Date("2023-01-15"),
+        progress: 30,
+        color: "#2196f3"
+      },
+      {
+        task: "Task 3",
+        start: new Date("2023-01-10"),
+        end: new Date("2023-01-20"),
+        progress: 0,
+        color: "#ff9800"
+      },
+      {
+        task: "Task 4",
+        start: new Date("2023-01-15"),
+        end: new Date("2023-01-25"),
+        progress: 80,
+        color: "#f44336"
+      },
+    ];
+
+    // Load saved tasks on page load
+    const saved = localStorage.getItem('gantt-tasks');
+    if (saved) {
+      tasks = JSON.parse(saved).map(t => ({
+        ...t,
+        start: new Date(t.start),
+        end: new Date(t.end)
+      }));
+    }
+
+    // History for undo/redo
+    let history = [];
+    let historyIndex = -1;
+
+    function saveState() {
+      history = history.slice(0, historyIndex + 1);
+      history.push(JSON.stringify(tasks));
+      historyIndex++;
+    }
+
+    function undo() {
+      if (historyIndex > 0) {
+        historyIndex--;
+        tasks = JSON.parse(history[historyIndex]).map(t => ({
+          ...t,
+          start: new Date(t.start),
+          end: new Date(t.end)
+        }));
+        selectedTaskIndex = null;
+        document.getElementById('add-task-btn').textContent = 'Add Task';
+        document.getElementById('delete-task-btn').style.display = 'none';
+        document.getElementById('task-form').reset();
+        renderChart();
+      }
+    }
+
+    function redo() {
+      if (historyIndex < history.length - 1) {
+        historyIndex++;
+        tasks = JSON.parse(history[historyIndex]).map(t => ({
+          ...t,
+          start: new Date(t.start),
+          end: new Date(t.end)
+        }));
+        selectedTaskIndex = null;
+        document.getElementById('add-task-btn').textContent = 'Add Task';
+        document.getElementById('delete-task-btn').style.display = 'none';
+        document.getElementById('task-form').reset();
+        renderChart();
+      }
+    }
+
+    // Initial save state
+    saveState();
+
+    const margin = { top: 20, right: 30, bottom: 40, left: 90 };
+    const width = 800 - margin.left - margin.right;
+    let height = 400 - margin.top - margin.bottom;
+
+    let svg;
+    let xScale, yScale;
+    let showOnlyTaskDates = false;
+    let dateFormat = localStorage.getItem('date-format') || 'MM/DD/YYYY';
+    let showLegend = localStorage.getItem('show-legend') === 'true';
+    let showDatesInLegend = localStorage.getItem('show-dates-in-legend') === 'true';
+    let showPercentageInLegend = localStorage.getItem('show-percentage-in-legend') === 'true';
+    let chartBgColor = localStorage.getItem('chart-bg-color') || '#ffffff';
+    let taskFontSize = parseInt(localStorage.getItem('task-font-size')) || 12;
+    let showGrid = localStorage.getItem('show-grid') !== 'false'; // default true
+
+    function getDateFormatter() {
+      switch (dateFormat) {
+        case 'MM/DD/YYYY':
+          return d3.timeFormat('%m/%d/%Y');
+        case 'DD/MM/YYYY':
+          return d3.timeFormat('%d/%m/%Y');
+        case 'YYYY-MM-DD':
+          return d3.timeFormat('%Y-%m-%d');
+        default:
+          return d3.timeFormat('%m/%d/%Y');
+      }
+    }
+
+    function dragstarted(event, d) {
+      d3.select(this.parentNode).raise();
+      d.isDragging = false;
+    }
+
+    function dragged(event, d) {
+      d.isDragging = true;
+      const group = d3.select(this.parentNode);
+      const newY = event.y - margin.top - yScale.bandwidth() / 2;
+      group.select(".task").attr("y", newY);
+      group.select(".task-progress").attr("y", newY);
+      group.select(".progress-text").attr("y", newY + yScale.bandwidth() / 2 + 15);
+      group.select(".task-label").attr("y", newY + yScale.bandwidth() / 2);
+    }
+
+    function dragended(event, d) {
+      if (!d.isDragging) {
+        // It was a click, not a drag
+        const index = tasks.findIndex(t => t.task === d.task);
+        selectTask(index);
+        renderChart();
+        return;
+      }
+      // It was a drag, reorder
+      const newY = event.y - margin.top;
+      const step = yScale.step();
+      const newIndex = Math.max(0, Math.min(tasks.length - 1, Math.round(newY / step)));
+      const oldIndex = tasks.indexOf(d);
+      if (newIndex !== oldIndex) {
+        tasks.splice(oldIndex, 1);
+        tasks.splice(newIndex, 0, d);
+        saveState();
+      }
+      renderChart();
+    }
+
+    function renderChart() {
+      // Clear previous chart
+      d3.select("#gantt-chart").selectAll("*").remove();
+
+      // Adjust height based on number of tasks
+      height = Math.max(400, tasks.length * 40) - margin.top - margin.bottom;
+      const legendHeight = showLegend ? tasks.length * 30 : 0;
+
+      svg = d3
+        .select("#gantt-chart")
+        .append("svg")
+        .attr("width", width + margin.left + margin.right)
+        .attr("height", height + margin.top + margin.bottom + legendHeight)
+        .style("background-color", chartBgColor)
+        .append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      // Compute unique sorted dates from tasks
+      const uniqueDatesSet = new Set();
+      tasks.forEach(t => {
+        uniqueDatesSet.add(t.start.toISOString().split('T')[0]);
+        uniqueDatesSet.add(t.end.toISOString().split('T')[0]);
+      });
+      const uniqueDates = Array.from(uniqueDatesSet).sort((a, b) => new Date(a) - new Date(b)).map(d => new Date(d));
+
+      // Set up scales
+      if (!showOnlyTaskDates) {
+        xScale = d3
+          .scaleTime()
+          .domain([
+            d3.min(tasks, (d) => d.start),
+            d3.max(tasks, (d) => d.end),
+          ])
+          .range([0, width]);
+      } else {
+        // Sort tasks by start date
+        const sortedTasks = tasks.slice().sort((a, b) => a.start - b.start);
+
+        // Calculate positions with overlap preserved and gaps compressed
+        let positions = [];
+        let currentX = 0;
+        let lastEnd = null;
+
+        for (let i = 0; i < sortedTasks.length; i++) {
+          const task = sortedTasks[i];
+          const duration = task.end - task.start;
+
+          if (lastEnd === null || task.start > lastEnd) {
+            // No overlap, compress gap
+            positions.push({ task, startX: currentX, duration });
+            currentX += duration;
+            lastEnd = task.end;
+          } else {
+            // Overlap, position overlapping proportionally
+            const overlap = lastEnd - task.start;
+            const adjustedStartX = currentX - overlap;
+            positions.push({ task, startX: adjustedStartX, duration });
+            currentX = Math.max(currentX, adjustedStartX + duration);
+            lastEnd = Math.max(lastEnd, task.end);
+          }
+        }
+
+        // Calculate total compressed width
+        const totalCompressedWidth = currentX;
+
+        // Create linear scale for axis from 0 to totalCompressedWidth mapped to width
+        xScale = d3.scaleLinear()
+          .domain([0, totalCompressedWidth])
+          .range([0, width]);
+
+        // Map positions back to original task order
+        taskGroupsData = tasks.map(t => {
+          const pos = positions.find(p => p.task === t);
+          return {
+            ...t,
+            startX: pos.startX,
+            duration: pos.duration
+          };
+        });
+      }
+
+      yScale = d3
+        .scaleBand()
+        .domain(tasks.map((d) => d.task))
+        .range([0, height])
+        .padding(0.1);
+
+      // Add axes
+      if (!showOnlyTaskDates) {
+        svg
+          .append("g")
+          .attr("class", "axis")
+          .attr("transform", `translate(0,${height})`)
+          .call(d3.axisBottom(xScale).ticks(5).tickFormat(getDateFormatter()));
+      } else {
+        svg
+          .append("g")
+          .attr("class", "axis")
+          .attr("transform", `translate(0,${height})`)
+          .call(d3.axisBottom(xScale).tickFormat(getDateFormatter()));
+      }
+
+      svg
+        .append("g")
+        .attr("class", "axis")
+        .call(d3.axisLeft(yScale));
+
+      // Add grid lines if enabled
+      if (showGrid) {
+        svg.append("g")
+          .attr("class", "grid")
+          .attr("transform", `translate(0,${height})`)
+          .call(d3.axisBottom(xScale)
+            .ticks(10)
+            .tickSize(-height)
+            .tickFormat(''))
+          .selectAll("line")
+          .attr("stroke", "#ccc")
+          .attr("stroke-dasharray", "2,2");
+        svg.append("g")
+          .attr("class", "grid")
+          .call(d3.axisLeft(yScale)
+            .tickSize(-width)
+            .tickFormat(''))
+          .selectAll("line")
+          .attr("stroke", "#ccc")
+          .attr("stroke-dasharray", "2,2");
+      }
+
+      // Add today line
+      const today = new Date();
+      if (today >= d3.min(tasks, d => d.start) && today <= d3.max(tasks, d => d.end)) {
+        svg
+          .append("line")
+          .attr("class", "today-line")
+          .attr("x1", xScale(today))
+          .attr("y1", 0)
+          .attr("x2", xScale(today))
+          .attr("y2", height);
+      }
+
+      // Add task groups
+      const taskGroups = svg
+        .selectAll(".task-item")
+        .data(showOnlyTaskDates ? taskGroupsData : tasks)
+        .enter()
+        .append("g")
+        .attr("class", "task-item");
+
+      // Add task bars
+      taskGroups
+        .append("rect")
+        .attr("class", "task")
+        .classed("selected", (d, i) => i === selectedTaskIndex)
+        .attr("x", (d) => showOnlyTaskDates ? xScale(d.startX) : xScale(d.start))
+        .attr("y", (d) => yScale(d.task))
+        .attr("width", (d) => showOnlyTaskDates ? xScale(d.duration) : xScale(d.end) - xScale(d.start))
+        .attr("height", yScale.bandwidth())
+        .attr("fill", (d) => d.color)
+        .attr("stroke", (d) => d3.color(d.color).darker())
+        .attr("rx", 4)
+        .attr("ry", 4);
+
+      // Add progress bars
+      taskGroups
+        .append("rect")
+        .attr("class", "task-progress")
+        .attr("x", (d) => showOnlyTaskDates ? xScale(d.startX) : xScale(d.start))
+        .attr("y", (d) => yScale(d.task))
+        .attr("width", (d) => {
+          if (!showOnlyTaskDates) {
+            return (xScale(d.end) - xScale(d.start)) * (d.progress / 100);
+          } else {
+            return xScale(d.duration) * (d.progress / 100);
+          }
+        })
+        .attr("height", yScale.bandwidth())
+        .attr("rx", 4)
+        .attr("ry", 4)
+        .style("pointer-events", "none");
+
+      // Add progress text
+      taskGroups
+        .append("text")
+        .attr("class", "progress-text")
+        .attr("x", (d) => {
+          if (!showOnlyTaskDates) {
+            return xScale(d.start) + (xScale(d.end) - xScale(d.start)) / 2;
+          } else {
+            return xScale(d.startX) + xScale(d.duration) / 2;
+          }
+        })
+        .attr("y", (d) => yScale(d.task) + yScale.bandwidth() / 2 + 15)
+        .attr("text-anchor", "middle")
+        .attr("font-size", "10px")
+        .attr("fill", "#fff")
+        .text((d) => d.progress > 0 ? `${d.progress}%` : "")
+        .style("pointer-events", "none");
+
+      // Add task labels
+      taskGroups
+        .append("text")
+        .attr("class", "task-label")
+        .attr("x", (d) => {
+          if (!showOnlyTaskDates) {
+            return xScale(d.start) + (xScale(d.end) - xScale(d.start)) / 2;
+          } else {
+            return xScale(d.startX) + xScale(d.duration) / 2;
+          }
+        })
+        .attr("y", (d) => yScale(d.task) + yScale.bandwidth() / 2)
+        .attr("font-size", taskFontSize + "px")
+        .text((d) => d.task);
+
+      // Add tooltips
+      taskGroups
+        .append("title")
+        .text((d) => `${d.task}\nStart: ${getDateFormatter()(d.start)}\nEnd: ${getDateFormatter()(d.end)}\nProgress: ${d.progress}%`);
+
+      // Add hover events to task bars
+      taskGroups
+        .select(".task")
+        .style("cursor", "pointer")
+        .on("mouseover", function (event, d) {
+          d3.select(this).attr("fill", d3.color(d.color).brighter());
+        })
+        .on("mouseout", function (event, d) {
+          d3.select(this).attr("fill", d.color);
+        })
+        .call(d3.drag()
+          .on("start", dragstarted)
+          .on("drag", dragged)
+          .on("end", dragended));
+
+      // Add legend
+      if (showLegend) {
+        const legend = svg.append("g")
+          .attr("class", "legend")
+          .attr("transform", `translate(0, ${height + 20})`);
+
+        const legendItems = legend.selectAll(".legend-item")
+          .data(tasks)
+          .enter()
+          .append("g")
+          .attr("class", "legend-item")
+          .attr("transform", (d, i) => `translate(0, ${i * 30})`);
+
+        legendItems.append("rect")
+          .attr("width", 18)
+          .attr("height", 18)
+          .attr("fill", d => d.color);
+
+        legendItems.append("text")
+          .attr("x", 24)
+          .attr("y", 9)
+          .attr("dy", ".35em")
+          .text(d => {
+            let text = d.task;
+            if (showDatesInLegend) {
+              text += ` (${getDateFormatter()(d.start)} - ${getDateFormatter()(d.end)})`;
+            }
+            if (showPercentageInLegend) {
+              text += ` ${d.progress}%`;
+            }
+            return text;
+          });
+      }
+    }
+
+    let selectedTaskIndex = null;
+
+    function selectTask(index) {
+      selectedTaskIndex = index;
+      const task = tasks[index];
+      document.getElementById('task-name').value = task.task;
+      document.getElementById('start-date').value = task.start.toISOString().split('T')[0];
+      document.getElementById('end-date').value = task.end.toISOString().split('T')[0];
+      document.getElementById('progress').value = task.progress;
+      document.getElementById('color').value = task.color;
+      document.getElementById('add-task-btn').textContent = 'Update Task';
+      document.getElementById('delete-task-btn').style.display = 'inline-block';
+      document.getElementById('modal-title').textContent = 'Edit Task';
+      document.getElementById('task-modal').style.display = 'block';
+    }
+
+    // Add task button to open modal
+    document.getElementById('add-task-open-btn').addEventListener('click', function () {
+      selectedTaskIndex = null;
+      document.getElementById('task-form').reset();
+      document.getElementById('modal-title').textContent = 'Add Task';
+      document.getElementById('add-task-btn').textContent = 'Add Task';
+      document.getElementById('delete-task-btn').style.display = 'none';
+      document.getElementById('task-modal').style.display = 'block';
+    });
+
+    // Close modal buttons
+    document.getElementById('close-task-modal').addEventListener('click', function () {
+      document.getElementById('task-modal').style.display = 'none';
+    });
+
+    document.getElementById('cancel-task-btn').addEventListener('click', function () {
+      document.getElementById('task-modal').style.display = 'none';
+    });
+
+    // Form submission
+    document.getElementById('task-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const taskName = document.getElementById('task-name').value;
+      let startDate = new Date(document.getElementById('start-date').value);
+      let endDate = new Date(document.getElementById('end-date').value);
+      const progress = parseInt(document.getElementById('progress').value) || 0;
+      const color = document.getElementById('color').value;
+
+      // Auto adjust end date if it's before start date
+      if (endDate < startDate) {
+        endDate = new Date(startDate);
+      }
+
+      if (selectedTaskIndex !== null) {
+        // Update existing task
+        tasks[selectedTaskIndex] = {
+          task: taskName,
+          start: startDate,
+          end: endDate,
+          progress: progress,
+          color: color
+        };
+        selectedTaskIndex = null;
+        document.getElementById('add-task-btn').textContent = 'Add Task';
+        document.getElementById('delete-task-btn').style.display = 'none';
+      } else {
+        // Add new task
+        tasks.push({
+          task: taskName,
+          start: startDate,
+          end: endDate,
+          progress: progress,
+          color: color
+        });
+      }
+
+      saveState();
+      renderChart();
+      this.reset();
+      // Close the modal after adding/updating task
+      document.getElementById('task-modal').style.display = 'none';
+    });
+
+    // Delete task button
+    document.getElementById('delete-task-btn').addEventListener('click', function () {
+      if (selectedTaskIndex !== null) {
+        tasks.splice(selectedTaskIndex, 1);
+        selectedTaskIndex = null;
+        document.getElementById('add-task-btn').textContent = 'Add Task';
+        document.getElementById('delete-task-btn').style.display = 'none';
+        document.getElementById('task-form').reset();
+        saveState();
+        renderChart();
+      }
+    });
+
+    // Auto set end date to start date when start date changes
+    document.getElementById('start-date').addEventListener('change', function () {
+      const startDateValue = this.value;
+      document.getElementById('end-date').value = startDateValue;
+    });
+
+    // Save project
+    document.getElementById('save-btn').addEventListener('click', function () {
+      localStorage.setItem('gantt-tasks', JSON.stringify(tasks));
+      showNotification('Project saved successfully!', 'success');
+    });
+
+    // Load project
+    document.getElementById('load-btn').addEventListener('click', function () {
+      const saved = localStorage.getItem('gantt-tasks');
+      if (saved) {
+        tasks = JSON.parse(saved).map(t => ({
+          ...t,
+          start: new Date(t.start),
+          end: new Date(t.end)
+        }));
+        saveState();
+        renderChart();
+        showNotification('Project loaded successfully!', 'success');
+      } else {
+        showNotification('No saved project found.', 'error');
+      }
+    });
+
+    // Undo button
+    document.getElementById('undo-btn').addEventListener('click', function () {
+      undo();
+    });
+
+    // Redo button
+    document.getElementById('redo-btn').addEventListener('click', function () {
+      redo();
+    });
+
+    // Toggle show only task dates
+    document.getElementById('toggle-task-dates').addEventListener('change', function () {
+      showOnlyTaskDates = this.checked;
+      renderChart();
+    });
+
+    // Export as PNG
+    document.getElementById('export-btn').addEventListener('click', function () {
+      html2canvas(document.getElementById('gantt-chart')).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'gantt-chart.png';
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    });
+
+    // Initial render
+    renderChart();
+
+    // Set dropdown value on load
+    document.getElementById('date-format').value = dateFormat;
+
+    // Event listener for date format change
+    document.getElementById('date-format').addEventListener('change', function () {
+      dateFormat = this.value;
+      localStorage.setItem('date-format', dateFormat);
+      renderChart();
+    });
+
+    // Set checkbox checked on load
+    document.getElementById('show-legend').checked = showLegend;
+    document.getElementById('show-dates-in-legend').checked = showDatesInLegend;
+    document.getElementById('show-percentage-in-legend').checked = showPercentageInLegend;
+    document.getElementById('chart-bg-color').value = chartBgColor;
+    document.getElementById('task-font-size').value = taskFontSize;
+    document.getElementById('show-grid').checked = showGrid;
+
+    // Event listener for show legend change
+    document.getElementById('show-legend').addEventListener('change', function () {
+      showLegend = this.checked;
+      localStorage.setItem('show-legend', showLegend);
+      renderChart();
+    });
+
+    // Event listener for show dates in legend change
+    document.getElementById('show-dates-in-legend').addEventListener('change', function () {
+      showDatesInLegend = this.checked;
+      localStorage.setItem('show-dates-in-legend', showDatesInLegend);
+      renderChart();
+    });
+
+    // Event listener for show percentage in legend change
+    document.getElementById('show-percentage-in-legend').addEventListener('change', function () {
+      showPercentageInLegend = this.checked;
+      localStorage.setItem('show-percentage-in-legend', showPercentageInLegend);
+      renderChart();
+    });
+
+    // Event listener for chart background color change
+    document.getElementById('chart-bg-color').addEventListener('change', function () {
+      chartBgColor = this.value;
+      localStorage.setItem('chart-bg-color', chartBgColor);
+      renderChart();
+    });
+
+    // Event listener for task font size change
+    document.getElementById('task-font-size').addEventListener('input', function () {
+      taskFontSize = parseInt(this.value);
+      localStorage.setItem('task-font-size', taskFontSize);
+      renderChart();
+    });
+
+    // Event listener for show grid change
+    document.getElementById('show-grid').addEventListener('change', function () {
+      showGrid = this.checked;
+      localStorage.setItem('show-grid', showGrid);
+      renderChart();
+    });
+
+    // Settings button to toggle settings visibility
+    document.getElementById('settings-btn').addEventListener('click', function () {
+      const settings = document.getElementById('settings-modal');
+      settings.style.display = 'flex';
+      setTimeout(() => settings.style.opacity = '1', 10);
+    });
+
+    // Close settings modal
+    document.getElementById('close-settings').addEventListener('click', function () {
+      const settings = document.getElementById('settings-modal');
+      settings.style.opacity = '0';
+      setTimeout(() => settings.style.display = 'none', 300);
+    });
+
+    // Close modal when clicking outside of it
+    window.addEventListener('click', function (event) {
+      const settings = document.getElementById('settings-modal');
+      // Only close if clicking outside the modal content, not inside
+      if (event.target === settings && !settings.contains(event.target)) {
+        settings.style.opacity = '0';
+        setTimeout(() => settings.style.display = 'none', 300);
+      }
+    });
+
+    // Make settings modal draggable
+    let isDragging = false;
+    let dragOffsetX, dragOffsetY;
+    const modal = document.getElementById('settings-modal');
+    const modalHeader = modal.querySelector('.drag-handle');
+    modalHeader.addEventListener('dragstart', (e) => e.preventDefault());
+
+    modalHeader.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      const rect = modal.getBoundingClientRect();
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+      modal.style.transform = 'none';
+      modal.style.left = rect.left + 'px';
+      modal.style.top = rect.top + 'px';
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (isDragging) {
+        modal.style.left = (e.clientX - dragOffsetX) + 'px';
+        modal.style.top = (e.clientY - dragOffsetY) + 'px';
+      }
+    });
+
+    document.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+  </script>
+  <script>
+    // Notification helper function
+    function showNotification(message, type) {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.style.display = 'block';
+      notification.style.position = 'fixed';
+      notification.style.top = '20px';
+      notification.style.right = '20px';
+      notification.style.padding = '12px 20px';
+      notification.style.borderRadius = '6px';
+      notification.style.fontSize = '14px';
+      notification.style.color = '#fff';
+      notification.style.zIndex = '10000';
+      notification.style.boxShadow = '0 2px 8px rgba(0,0,0,0.2)';
+      if (type === 'success') {
+        notification.style.backgroundColor = '#4caf50';
+      } else if (type === 'error') {
+        notification.style.backgroundColor = '#f44336';
+      } else {
+        notification.style.backgroundColor = '#333';
+      }
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>

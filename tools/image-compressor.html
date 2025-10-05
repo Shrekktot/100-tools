@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Compressor - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="image-compressor">
+      <div class="container">
+        <h2>Image Compressor Tool</h2>
+        <p>
+          Compress your images to reduce file size while maintaining quality. Perfect for web optimization and faster
+          loading times.
+        </p>
+
+        <div class="upload-area" id="uploadArea">
+          <label for="imageInput" class="file-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Upload Your Image</h3>
+            <p>Click to browse or drag and drop your image here</p>
+            <p>Supports JPG, PNG, and WebP formats</p>
+          </label>
+          <input type="file" id="imageInput" accept="image/*" />
+        </div>
+
+        <div class="compression-controls" style="margin-bottom: 2rem; text-align: center;">
+          <label for="qualitySlider"
+            style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #444;">Compression Quality: <span
+              id="qualityValue">80</span>%</label>
+          <input type="range" id="qualitySlider" min="10" max="100" value="80" style="width: 300px; max-width: 100%;">
+          <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Lower quality = smaller file size, but may
+            reduce image quality</p>
+          <button id="compressBtn" class="btn" disabled style="margin-top: 1rem;">
+            <i class="fas fa-compress"></i> Compress Image
+          </button>
+        </div>
+
+        <div class="result-area">
+          <div class="image-container">
+            <h3>Original Image</h3>
+            <div class="placeholder" id="originalPlaceholder">
+              <i class="fas fa-image"></i>
+              <p>Original image will appear here</p>
+            </div>
+            <img id="originalImage" src="" alt="Original" style="display: none" />
+            <p id="originalSize" style="color: #666; font-size: 0.9rem;"></p>
+          </div>
+          <div class="image-container">
+            <h3>Compressed Image</h3>
+            <div class="placeholder" id="compressedPlaceholder">
+              <i class="fas fa-compress"></i>
+              <p>Compressed image will appear here</p>
+            </div>
+            <img id="compressedImage" src="" alt="Compressed" style="display: none" />
+            <p id="compressedSize" style="color: #666; font-size: 0.9rem;"></p>
+            <a id="downloadLink" href="" download="compressed-image.jpg" style="display: none" class="btn">
+              <i class="fas fa-download"></i> Download Compressed Image
+            </a>
+          </div>
+        </div>
+
+        <div id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // DOM Elements
+    const fileInput = document.getElementById("imageInput");
+    const compressBtn = document.getElementById("compressBtn");
+    const qualitySlider = document.getElementById("qualitySlider");
+    const qualityValue = document.getElementById("qualityValue");
+    const originalImage = document.getElementById("originalImage");
+    const compressedImage = document.getElementById("compressedImage");
+    const downloadLink = document.getElementById("downloadLink");
+    const status = document.getElementById("status");
+    const uploadArea = document.getElementById("uploadArea");
+    const originalPlaceholder = document.getElementById("originalPlaceholder");
+    const compressedPlaceholder = document.getElementById("compressedPlaceholder");
+    const fileLabel = document.querySelector(".file-label");
+    const originalSize = document.getElementById("originalSize");
+    const compressedSize = document.getElementById("compressedSize");
+
+    let originalFile = null;
+
+    // Quality slider update
+    qualitySlider.addEventListener("input", function () {
+      qualityValue.textContent = this.value;
+    });
+
+    // File input change handler
+    fileInput.addEventListener("change", function () {
+      if (this.files && this.files[0]) {
+        const file = this.files[0];
+        originalFile = file;
+
+        // Validate file type
+        if (!file.type.match("image.*")) {
+          showStatus("Please select a valid image file (JPG, PNG, WebP, etc.)", "error");
+          return;
+        }
+
+        // Validate file size (max 50MB)
+        if (file.size > 50 * 1024 * 1024) {
+          showStatus("File size too large. Please select an image under 50MB.", "error");
+          return;
+        }
+
+        // Display file name and size
+        fileLabel.querySelector("h3").textContent = file.name;
+        fileLabel.querySelector("p").textContent = `Size: ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+
+        // Enable compress button
+        compressBtn.disabled = false;
+
+        // Display original image preview
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          originalImage.src = e.target.result;
+          originalImage.style.display = "block";
+          originalPlaceholder.style.display = "none";
+          originalSize.textContent = `Size: ${(file.size / 1024).toFixed(2)} KB`;
+        };
+        reader.readAsDataURL(file);
+
+        // Hide compressed image
+        compressedImage.style.display = "none";
+        compressedPlaceholder.style.display = "flex";
+        compressedSize.textContent = "";
+        downloadLink.style.display = "none";
+
+        showStatus("Image loaded! Adjust quality and click compress.", "success");
+      }
+    });
+
+    // Drag and drop functionality
+    ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, highlight, false);
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight() {
+      uploadArea.classList.add("highlight");
+    }
+
+    function unhighlight() {
+      uploadArea.classList.remove("highlight");
+    }
+
+    uploadArea.addEventListener("drop", handleDrop, false);
+
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      fileInput.files = files;
+
+      // Trigger change event
+      const event = new Event("change");
+      fileInput.dispatchEvent(event);
+    }
+
+    // Compress button handler
+    compressBtn.addEventListener("click", async () => {
+      if (!originalFile) {
+        showStatus("Please select an image file.", "error");
+        return;
+      }
+
+      showStatus("Compressing image...", "processing");
+      compressBtn.disabled = true;
+      compressBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Compressing...';
+
+      try {
+        const compressedBlob = await compressImage(originalFile, qualitySlider.value / 100);
+        const compressedUrl = URL.createObjectURL(compressedBlob);
+
+        // Display compressed image
+        compressedImage.src = compressedUrl;
+        compressedImage.style.display = "block";
+        compressedPlaceholder.style.display = "none";
+
+        // Show sizes
+        const compressionRatio = ((originalFile.size - compressedBlob.size) / originalFile.size * 100).toFixed(1);
+        compressedSize.textContent = `Size: ${(compressedBlob.size / 1024).toFixed(2)} KB (${compressionRatio}% smaller)`;
+
+        // Set up download link
+        downloadLink.href = compressedUrl;
+        downloadLink.style.display = "inline-block";
+
+        // Determine file extension based on original
+        const originalExt = originalFile.name.split('.').pop().toLowerCase();
+        let downloadName = `compressed-image.${originalExt}`;
+        if (originalExt === 'png') {
+          downloadName = 'compressed-image.jpg'; // Canvas toBlob defaults to JPEG for PNG input
+        }
+        downloadLink.download = downloadName;
+
+        showStatus("Image compressed successfully!", "success");
+      } catch (error) {
+        showStatus("Error compressing image: " + error.message, "error");
+      } finally {
+        compressBtn.disabled = false;
+        compressBtn.innerHTML = '<i class="fas fa-compress"></i> Compress Image';
+      }
+    });
+
+    // Compress image function using Canvas
+    function compressImage(file, quality) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+
+          // Set canvas size to image size
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          // Draw image to canvas
+          ctx.drawImage(img, 0, 0);
+
+          // Convert to blob with specified quality
+          canvas.toBlob(resolve, 'image/jpeg', quality);
+        };
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    // Helper function to show status messages
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = "";
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+  </script>
+</body>
+
+</html>

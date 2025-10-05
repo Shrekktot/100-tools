@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text to Speech - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .word.highlight {
+      background-color: #ffff00;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="text-speech">
+      <div class="container">
+        <h2>Text to Speech Tool</h2>
+        <p>
+          Convert your text into speech using advanced voice synthesis. Perfect for accessibility, learning, and content
+          creation.
+        </p>
+
+        <div class="text-input-area" style="margin-bottom: 2rem;">
+          <label for="textInput" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #444;">Enter
+            your text:</label>
+          <textarea id="textInput" rows="6" placeholder="Type or paste your text here..."
+            style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; resize: vertical;"></textarea>
+          <div id="textDisplay" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; background: #f9f9f9; display: none; white-space: pre-wrap; line-height: 1.5;"></div>
+          <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Maximum 15000 characters. The text will be
+            spoken using your selected voice.</p>
+        </div>
+
+        <div class="speech-controls" style="margin-bottom: 2rem; text-align: center;">
+          <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <label for="voiceSelect" style="font-weight: 500; color: #444; margin-bottom: 0.5rem;">Voice</label>
+              <select id="voiceSelect"
+                style="width: 200px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"></select>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <label for="rateSlider" style="font-weight: 500; color: #444; margin-bottom: 0.5rem;">Speed: <span
+                  id="rateValue">1.0</span>x</label>
+              <input type="range" id="rateSlider" min="0.1" max="2" step="0.1" value="1" style="width: 150px;">
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <label for="pitchSlider" style="font-weight: 500; color: #444; margin-bottom: 0.5rem;">Pitch: <span
+                  id="pitchValue">1.0</span></label>
+              <input type="range" id="pitchSlider" min="0" max="2" step="0.1" value="1" style="width: 150px;">
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
+            <button id="speakBtn" class="btn">
+              <i class="fas fa-play"></i> Speak
+            </button>
+            <button id="pauseBtn" class="btn" disabled>
+              <i class="fas fa-pause"></i> Pause
+            </button>
+            <button id="resumeBtn" class="btn" disabled>
+              <i class="fas fa-play"></i> Resume
+            </button>
+            <button id="stopBtn" class="btn" disabled>
+              <i class="fas fa-stop"></i> Stop
+            </button>
+            <button id="downloadBtn" class="btn" disabled title="Download feature requires server-side implementation">
+              <i class="fas fa-download"></i> Download
+            </button>
+          </div>
+        </div>
+
+        <div class="speech-status" style="text-align: center; margin-bottom: 2rem;">
+          <div id="status"
+            style="padding: 1rem; border-radius: 6px; background: #f9f9f9; color: #666; min-height: 50px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
+            Enter text and select a voice to start speaking.
+          </div>
+        </div>
+
+        <div class="speech-info"
+          style="background: #f0f8ff; border: 1px solid #b3d9ff; border-radius: 6px; padding: 1.5rem; text-align: center;">
+          <h3 style="color: #444; margin-bottom: 1rem;">How it works</h3>
+          <p style="color: #666; margin-bottom: 0.5rem;">This tool uses your browser's built-in speech synthesis
+            capabilities.</p>
+          <p style="color: #666; margin-bottom: 0.5rem;">Available voices depend on your operating system and browser.
+          </p>
+          <p style="color: #666;">For best results, use a modern browser like Chrome, Firefox, or Edge.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Check if speech synthesis is supported
+    if (!('speechSynthesis' in window)) {
+      document.getElementById('status').innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #f44336; margin-right: 0.5rem;"></i>Speech synthesis is not supported in your browser.';
+      document.getElementById('speakBtn').disabled = true;
+      document.getElementById('textInput').disabled = true;
+    }
+
+    // DOM Elements
+    const textInput = document.getElementById('textInput');
+    const textDisplay = document.getElementById('textDisplay');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const rateSlider = document.getElementById('rateSlider');
+    const pitchSlider = document.getElementById('pitchSlider');
+    const rateValue = document.getElementById('rateValue');
+    const pitchValue = document.getElementById('pitchValue');
+    const speakBtn = document.getElementById('speakBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resumeBtn = document.getElementById('resumeBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const status = document.getElementById('status');
+
+    let voices = [];
+    let currentUtterance = null;
+    let wordSpans = [];
+    let wordStarts = [];
+
+    // Load voices
+    function loadVoices() {
+      voices = speechSynthesis.getVoices();
+      voiceSelect.innerHTML = '';
+
+      voices.forEach((voice, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        voiceSelect.appendChild(option);
+      });
+
+      // Set default voice (first English voice if available)
+      const englishVoice = voices.findIndex(voice => voice.lang.startsWith('en'));
+      if (englishVoice !== -1) {
+        voiceSelect.value = englishVoice;
+      }
+    }
+
+    // Load voices when they become available
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    loadVoices(); // Initial load
+
+    // Update rate and pitch values
+    rateSlider.addEventListener('input', function () {
+      rateValue.textContent = this.value;
+    });
+
+    pitchSlider.addEventListener('input', function () {
+      pitchValue.textContent = this.value;
+    });
+
+    // Speak button
+    speakBtn.addEventListener('click', () => {
+      const text = textInput.value.trim();
+      if (!text) {
+        showStatus('<i class="fas fa-exclamation-triangle" style="color: #f44336; margin-right: 0.5rem;"></i>Please enter some text to speak.', 'error');
+        return;
+      }
+
+      if (text.length > 15000) {
+        showStatus('<i class="fas fa-exclamation-triangle" style="color: #f44336; margin-right: 0.5rem;"></i>Text is too long. Maximum 15000 characters allowed.', 'error');
+        return;
+      }
+
+      // Stop any current speech
+      speechSynthesis.cancel();
+
+      // Prepare text display with spans
+      wordSpans = [];
+      wordStarts = [];
+      textDisplay.innerHTML = '';
+      const words = text.split(/\s+/);
+      let cumulative = 0;
+      words.forEach(word => {
+        wordStarts.push(cumulative);
+        const span = document.createElement('span');
+        span.textContent = word + ' ';
+        span.classList.add('word');
+        textDisplay.appendChild(span);
+        wordSpans.push(span);
+        cumulative += word.length + 1; // +1 for space
+      });
+
+      // Create new utterance
+      currentUtterance = new SpeechSynthesisUtterance(text);
+      currentUtterance.voice = voices[voiceSelect.value];
+      currentUtterance.rate = parseFloat(rateSlider.value);
+      currentUtterance.pitch = parseFloat(pitchSlider.value);
+
+      // Event listeners
+      currentUtterance.onstart = () => {
+        textInput.style.display = 'none';
+        textDisplay.style.display = 'block';
+        showStatus('<i class="fas fa-volume-up" style="color: #4caf50; margin-right: 0.5rem;"></i>Speaking...', 'speaking');
+        speakBtn.disabled = true;
+        pauseBtn.disabled = false;
+        stopBtn.disabled = false;
+        resumeBtn.disabled = true;
+      };
+
+      currentUtterance.onboundary = (event) => {
+        if (event.name === 'word') {
+          // Remove previous highlights
+          wordSpans.forEach(span => span.classList.remove('highlight'));
+          // Find the word index based on charIndex
+          const wordIndex = wordStarts.findIndex(start => start >= event.charIndex);
+          if (wordIndex !== -1 && wordIndex < wordSpans.length) {
+            wordSpans[wordIndex].classList.add('highlight');
+          }
+        }
+      };
+
+      currentUtterance.onend = () => {
+        textDisplay.style.display = 'none';
+        textInput.style.display = 'block';
+        showStatus('<i class="fas fa-check-circle" style="color: #4caf50; margin-right: 0.5rem;"></i>Speech completed.', 'success');
+        resetButtons();
+      };
+
+      currentUtterance.onerror = (event) => {
+        textDisplay.style.display = 'none';
+        textInput.style.display = 'block';
+        showStatus('<i class="fas fa-exclamation-triangle" style="color: #f44336; margin-right: 0.5rem;"></i>Error occurred while speaking: ' + event.error, 'error');
+        resetButtons();
+      };
+
+      // Start speaking
+      speechSynthesis.speak(currentUtterance);
+    });
+
+    // Pause button
+    pauseBtn.addEventListener('click', () => {
+      if (speechSynthesis.speaking && !speechSynthesis.paused) {
+        speechSynthesis.pause();
+        showStatus('<i class="fas fa-pause" style="color: #ff9800; margin-right: 0.5rem;"></i>Speech paused.', 'paused');
+        pauseBtn.disabled = true;
+        resumeBtn.disabled = false;
+      }
+    });
+
+    // Resume button
+    resumeBtn.addEventListener('click', () => {
+      if (speechSynthesis.paused) {
+        speechSynthesis.resume();
+        showStatus('<i class="fas fa-volume-up" style="color: #4caf50; margin-right: 0.5rem;"></i>Speaking...', 'speaking');
+        resumeBtn.disabled = true;
+        pauseBtn.disabled = false;
+      }
+    });
+
+    // Stop button
+    stopBtn.addEventListener('click', () => {
+      speechSynthesis.cancel();
+      textDisplay.style.display = 'none';
+      textInput.style.display = 'block';
+      showStatus('<i class="fas fa-stop" style="color: #666; margin-right: 0.5rem;"></i>Speech stopped.', 'stopped');
+      resetButtons();
+    });
+
+    // Reset buttons to initial state
+    function resetButtons() {
+      speakBtn.disabled = false;
+      pauseBtn.disabled = true;
+      resumeBtn.disabled = true;
+      stopBtn.disabled = true;
+      downloadBtn.disabled = true;
+      textDisplay.style.display = 'none';
+      textInput.style.display = 'block';
+    }
+
+    // Show status function
+    function showStatus(message, type) {
+      status.innerHTML = message;
+      status.className = '';
+
+      // Remove any existing classes
+      status.classList.remove('error', 'success', 'speaking', 'paused', 'stopped');
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+
+    // Character counter
+    textInput.addEventListener('input', function () {
+      const length = this.value.length;
+      if (length > 15000) {
+        this.value = this.value.substring(0, 15000);
+        showStatus('<i class="fas fa-exclamation-triangle" style="color: #f44336; margin-right: 0.5rem;"></i>Maximum 15000 characters reached.', 'error');
+      }
+    });
+
+    // Space bar for pause/resume
+    document.addEventListener('keydown', (event) => {
+      if (event.code === 'Space') {
+        event.preventDefault();
+        if (speechSynthesis.speaking && !speechSynthesis.paused) {
+          // Pause
+          speechSynthesis.pause();
+          showStatus('<i class="fas fa-pause" style="color: #ff9800; margin-right: 0.5rem;"></i>Speech paused.', 'paused');
+          pauseBtn.disabled = true;
+          resumeBtn.disabled = false;
+        } else if (speechSynthesis.paused) {
+          // Resume
+          speechSynthesis.resume();
+          showStatus('<i class="fas fa-volume-up" style="color: #4caf50; margin-right: 0.5rem;"></i>Speaking...', 'speaking');
+          resumeBtn.disabled = true;
+          pauseBtn.disabled = false;
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Remover - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="bg-remover">
+      <div class="container">
+        <h2>Background Remover Tool</h2>
+        <p>
+          Upload an image to remove its background automatically using AI
+          technology. Perfect for product photos, portraits, and more.
+        </p>
+
+        <div class="upload-area" id="uploadArea">
+          <label for="imageInput" class="file-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Upload Your Image</h3>
+            <p>Click to browse or drag and drop your image here</p>
+            <p>Supports JPG, PNG, and WebP formats</p>
+          </label>
+          <input type="file" id="imageInput" accept="image/*" />
+          <button id="removeBtn" class="btn" disabled>
+            Remove Background
+          </button>
+        </div>
+
+        <div class="result-area">
+          <div class="image-container">
+            <h3>Original Image</h3>
+            <div class="placeholder" id="originalPlaceholder">
+              <i class="fas fa-image"></i>
+              <p>Original image will appear here</p>
+            </div>
+            <img id="originalImage" src="" alt="Original" style="display: none" />
+          </div>
+          <div class="image-container">
+            <h3>Processed Image</h3>
+            <div class="placeholder" id="processedPlaceholder">
+              <i class="fas fa-magic"></i>
+              <p>Background removed image will appear here</p>
+            </div>
+            <img id="processedImage" src="" alt="Processed" style="display: none" />
+            <a id="downloadLink" href="" download="removed-bg.png" style="display: none" class="btn">
+              <i class="fas fa-download"></i> Download Image
+            </a>
+          </div>
+        </div>
+
+        <div id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const apiKey = "atCwLMcseh5a8q4eeXT6aF7s"; // Your remove.bg API key
+
+    // DOM Elements
+    const fileInput = document.getElementById("imageInput");
+    const removeBtn = document.getElementById("removeBtn");
+    const originalImage = document.getElementById("originalImage");
+    const processedImage = document.getElementById("processedImage");
+    const downloadLink = document.getElementById("downloadLink");
+    const status = document.getElementById("status");
+    const uploadArea = document.getElementById("uploadArea");
+    const originalPlaceholder = document.getElementById(
+      "originalPlaceholder"
+    );
+    const processedPlaceholder = document.getElementById(
+      "processedPlaceholder"
+    );
+    const fileLabel = document.querySelector(".file-label");
+
+    // File input change handler
+    fileInput.addEventListener("change", function () {
+      if (this.files && this.files[0]) {
+        const file = this.files[0];
+
+        // Validate file type
+        if (!file.type.match("image.*")) {
+          showStatus(
+            "Please select a valid image file (JPG, PNG, etc.)",
+            "error"
+          );
+          return;
+        }
+
+        // Validate file size (max 10MB)
+        if (file.size > 10 * 1024 * 1024) {
+          showStatus(
+            "File size too large. Please select an image under 10MB.",
+            "error"
+          );
+          return;
+        }
+
+        // Display file name
+        fileLabel.querySelector("h3").textContent = file.name;
+        fileLabel.querySelector("p").textContent = `Size: ${(
+          file.size /
+          1024 /
+          1024
+        ).toFixed(2)} MB`;
+
+        // Enable remove button
+        removeBtn.disabled = false;
+
+        // Display original image preview
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          originalImage.src = e.target.result;
+          originalImage.style.display = "block";
+          originalPlaceholder.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+
+        showStatus("Ready to remove background!", "success");
+      }
+    });
+
+    // Drag and drop functionality
+    ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, highlight, false);
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight() {
+      uploadArea.classList.add("highlight");
+    }
+
+    function unhighlight() {
+      uploadArea.classList.remove("highlight");
+    }
+
+    uploadArea.addEventListener("drop", handleDrop, false);
+
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      fileInput.files = files;
+
+      // Trigger change event
+      const event = new Event("change");
+      fileInput.dispatchEvent(event);
+    }
+
+    // Remove background button handler
+    removeBtn.addEventListener("click", async () => {
+      if (!fileInput.files[0]) {
+        showStatus("Please select an image file.", "error");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const formData = new FormData();
+      formData.append("image_file", file);
+      formData.append("size", "auto");
+
+      showStatus("Processing... This may take a few seconds.", "processing");
+      removeBtn.disabled = true;
+      removeBtn.textContent = "Processing...";
+
+      try {
+        const response = await fetch("https://api.remove.bg/v1.0/removebg", {
+          method: "POST",
+          headers: {
+            "X-Api-Key": apiKey,
+          },
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            "Failed to remove background. Please check your API key or try again."
+          );
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        // Display processed image
+        processedImage.src = url;
+        processedImage.style.display = "block";
+        processedPlaceholder.style.display = "none";
+
+        // Set up download link
+        downloadLink.href = url;
+        downloadLink.style.display = "inline-block";
+
+        showStatus("Background removed successfully!", "success");
+      } catch (error) {
+        showStatus(error.message, "error");
+      } finally {
+        removeBtn.disabled = false;
+        removeBtn.textContent = "Remove Background";
+      }
+    });
+
+    // Helper function to show status messages
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = "";
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+  </script>
+</body>
+
+</html>

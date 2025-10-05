@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Generator - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="quiz-generator">
+      <div class="container">
+        <h2>Quiz Generator</h2>
+        <p>
+          Create quizzes with multiple choice and true/false questions. Test your knowledge and track your progress.
+        </p>
+
+        <div class="quiz-controls" style="margin-bottom: 2rem; text-align: center;">
+          <button id="addQuestionBtn" class="btn" style="margin-right: 1rem;">
+            <i class="fas fa-plus"></i> Add Question
+          </button>
+          <button id="takeQuizBtn" class="btn">
+            <i class="fas fa-play"></i> Take Quiz
+          </button>
+        </div>
+
+        <div id="questionForm" style="display: none; background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 1.5rem; margin-bottom: 2rem;">
+          <h3 id="formTitle">Add New Question</h3>
+          <form id="quizForm">
+            <div style="margin-bottom: 1rem;">
+              <label for="questionText" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Question:</label>
+              <textarea id="questionText" rows="2" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="Enter your question"></textarea>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label for="questionType" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Question Type:</label>
+              <select id="questionType" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="multiple">Multiple Choice</option>
+                <option value="truefalse">True/False</option>
+              </select>
+            </div>
+            <div id="optionsContainer" style="margin-bottom: 1rem;">
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Options:</label>
+              <div id="optionsList">
+                <div class="option-item" style="margin-bottom: 0.5rem;">
+                  <input type="radio" name="correct" value="0" style="margin-right: 0.5rem;">
+                  <input type="text" class="option-text" placeholder="Option 1" style="width: 80%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div class="option-item" style="margin-bottom: 0.5rem;">
+                  <input type="radio" name="correct" value="1" style="margin-right: 0.5rem;">
+                  <input type="text" class="option-text" placeholder="Option 2" style="width: 80%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div class="option-item" style="margin-bottom: 0.5rem;">
+                  <input type="radio" name="correct" value="2" style="margin-right: 0.5rem;">
+                  <input type="text" class="option-text" placeholder="Option 3" style="width: 80%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div class="option-item" style="margin-bottom: 0.5rem;">
+                  <input type="radio" name="correct" value="3" style="margin-right: 0.5rem;">
+                  <input type="text" class="option-text" placeholder="Option 4" style="width: 80%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+              </div>
+            </div>
+            <div id="trueFalseContainer" style="display: none; margin-bottom: 1rem;">
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Correct Answer:</label>
+              <label style="margin-right: 1rem;"><input type="radio" name="tfCorrect" value="true" style="margin-right: 0.5rem;">True</label>
+              <label><input type="radio" name="tfCorrect" value="false" style="margin-right: 0.5rem;">False</label>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label for="category" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Category:</label>
+              <input type="text" id="category" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="e.g., Math, History, Science" />
+            </div>
+            <div style="text-align: right;">
+              <button type="button" id="cancelBtn" class="btn" style="margin-right: 1rem;">Cancel</button>
+              <button type="submit" class="btn">Save Question</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="quizMode" style="display: none; text-align: center;">
+          <div class="question-display" style="background: #fff; border: 2px solid #ddd; border-radius: 8px; padding: 2rem; margin: 0 auto; max-width: 600px;">
+            <div id="questionContent" style="font-size: 1.2rem; margin-bottom: 1rem;"></div>
+            <div id="optionsContent"></div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <button id="nextBtn" class="btn" disabled>
+              <i class="fas fa-arrow-right"></i> Next Question
+            </button>
+          </div>
+          <div style="margin-top: 1rem;">
+            <p id="progressText" style="color: #666;">Question 1 of 5</p>
+          </div>
+          <button id="exitQuizBtn" class="btn" style="margin-top: 1rem;">
+            <i class="fas fa-stop"></i> Exit Quiz
+          </button>
+        </div>
+
+        <div id="resultsMode" style="display: none; text-align: center;">
+          <div class="results-display" style="background: #f0f8ff; border: 1px solid #b3d9ff; border-radius: 8px; padding: 2rem; margin: 0 auto; max-width: 500px;">
+            <h3>Quiz Results</h3>
+            <div id="scoreDisplay" style="font-size: 2rem; margin: 1rem 0; color: #28a745;"></div>
+            <div id="detailedResults"></div>
+            <button id="retakeBtn" class="btn" style="margin-top: 1rem;">
+              <i class="fas fa-redo"></i> Retake Quiz
+            </button>
+          </div>
+        </div>
+
+        <div id="questionList">
+          <h3>Your Questions</h3>
+          <div id="questionsContainer">
+            <!-- Questions will be dynamically added here -->
+          </div>
+        </div>
+
+        <div id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // DOM Elements
+    const addQuestionBtn = document.getElementById("addQuestionBtn");
+    const takeQuizBtn = document.getElementById("takeQuizBtn");
+    const questionForm = document.getElementById("questionForm");
+    const quizForm = document.getElementById("quizForm");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const questionType = document.getElementById("questionType");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const trueFalseContainer = document.getElementById("trueFalseContainer");
+    const quizMode = document.getElementById("quizMode");
+    const questionContent = document.getElementById("questionContent");
+    const optionsContent = document.getElementById("optionsContent");
+    const nextBtn = document.getElementById("nextBtn");
+    const exitQuizBtn = document.getElementById("exitQuizBtn");
+    const progressText = document.getElementById("progressText");
+    const resultsMode = document.getElementById("resultsMode");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const detailedResults = document.getElementById("detailedResults");
+    const retakeBtn = document.getElementById("retakeBtn");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const status = document.getElementById("status");
+
+    let questions = JSON.parse(localStorage.getItem("quizQuestions")) || [];
+    let currentQuestionIndex = 0;
+    let quizQuestions = [];
+    let userAnswers = [];
+    let editingQuestionId = null;
+
+    // Load questions on page load
+    loadQuestions();
+
+    // Question type change
+    questionType.addEventListener("change", () => {
+      if (questionType.value === "truefalse") {
+        optionsContainer.style.display = "none";
+        trueFalseContainer.style.display = "block";
+      } else {
+        optionsContainer.style.display = "block";
+        trueFalseContainer.style.display = "none";
+      }
+    });
+
+    // Add question button
+    addQuestionBtn.addEventListener("click", () => {
+      editingQuestionId = null;
+      document.getElementById("formTitle").textContent = "Add New Question";
+      quizForm.reset();
+      questionType.dispatchEvent(new Event("change"));
+      questionForm.style.display = "block";
+      quizMode.style.display = "none";
+      resultsMode.style.display = "none";
+      document.getElementById("questionList").style.display = "none";
+    });
+
+    // Cancel button
+    cancelBtn.addEventListener("click", () => {
+      questionForm.style.display = "none";
+      document.getElementById("questionList").style.display = "block";
+    });
+
+    // Form submit
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const question = document.getElementById("questionText").value.trim();
+      const type = questionType.value;
+      const category = document.getElementById("category").value.trim();
+
+      if (!question) {
+        showStatus("Please enter a question.", "error");
+        return;
+      }
+
+      let correctAnswer, options;
+
+      if (type === "truefalse") {
+        const tfCorrect = document.querySelector('input[name="tfCorrect"]:checked');
+        if (!tfCorrect) {
+          showStatus("Please select the correct answer.", "error");
+          return;
+        }
+        correctAnswer = tfCorrect.value;
+        options = ["True", "False"];
+      } else {
+        const optionTexts = Array.from(document.querySelectorAll(".option-text")).map(input => input.value.trim());
+        const correctRadio = document.querySelector('input[name="correct"]:checked');
+
+        if (optionTexts.some(opt => !opt)) {
+          showStatus("Please fill in all options.", "error");
+          return;
+        }
+        if (!correctRadio) {
+          showStatus("Please select the correct answer.", "error");
+          return;
+        }
+
+        correctAnswer = parseInt(correctRadio.value);
+        options = optionTexts;
+      }
+
+      if (editingQuestionId !== null) {
+        const q = questions.find(q => q.id === editingQuestionId);
+        if (q) {
+          q.question = question;
+          q.type = type;
+          q.options = options;
+          q.correctAnswer = correctAnswer;
+          q.category = category;
+        }
+      } else {
+        const newQuestion = {
+          id: Date.now(),
+          question,
+          type,
+          options,
+          correctAnswer,
+          category,
+          created: new Date().toISOString()
+        };
+        questions.push(newQuestion);
+      }
+
+      saveQuestions();
+      loadQuestions();
+      questionForm.style.display = "none";
+      document.getElementById("questionList").style.display = "block";
+      showStatus("Question saved successfully!", "success");
+    });
+
+    // Take quiz button
+    takeQuizBtn.addEventListener("click", () => {
+      if (questions.length === 0) {
+        showStatus("Please add some questions first.", "error");
+        return;
+      }
+      quizQuestions = [...questions];
+      currentQuestionIndex = 0;
+      userAnswers = [];
+      startQuiz();
+    });
+
+    // Next button
+    nextBtn.addEventListener("click", () => {
+      const selectedOption = document.querySelector('input[name="quizOption"]:checked');
+      if (selectedOption) {
+        userAnswers.push(parseInt(selectedOption.value));
+      } else {
+        userAnswers.push(-1); // No answer
+      }
+
+      currentQuestionIndex++;
+      if (currentQuestionIndex < quizQuestions.length) {
+        displayQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    // Exit quiz
+    exitQuizBtn.addEventListener("click", () => {
+      endQuiz();
+    });
+
+    // Retake quiz
+    retakeBtn.addEventListener("click", () => {
+      resultsMode.style.display = "none";
+      startQuiz();
+    });
+
+    // Functions
+    function saveQuestions() {
+      localStorage.setItem("quizQuestions", JSON.stringify(questions));
+    }
+
+    function loadQuestions() {
+      questionsContainer.innerHTML = "";
+      if (questions.length === 0) {
+        questionsContainer.innerHTML = "<p style='text-align: center; color: #666;'>No questions yet. Click 'Add Question' to get started!</p>";
+        return;
+      }
+
+      questions.forEach(q => {
+        const questionElement = document.createElement("div");
+        questionElement.className = "question-item";
+        questionElement.style.cssText = "border: 1px solid #ddd; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; background: #fff; position: relative;";
+        questionElement.innerHTML = `
+          <div style="margin-bottom: 0.5rem;"><strong>Q:</strong> ${q.question}</div>
+          <div style="margin-bottom: 0.5rem;"><strong>Type:</strong> ${q.type === "truefalse" ? "True/False" : "Multiple Choice"}</div>
+          ${q.category ? `<div style="color: #666; font-size: 0.9rem;"><strong>Category:</strong> ${q.category}</div>` : ""}
+          <div style="position: absolute; top: 8px; right: 8px;">
+            <button class="edit-btn" data-id="${q.id}" style="background: none; border: none; cursor: pointer; color: #007bff; margin-right: 0.5rem;"><i class="fas fa-edit"></i></button>
+            <button class="delete-btn" data-id="${q.id}" style="background: none; border: none; cursor: pointer; color: #dc3545;"><i class="fas fa-trash"></i></button>
+          </div>
+        `;
+        questionsContainer.appendChild(questionElement);
+      });
+
+      // Add event listeners
+      document.querySelectorAll(".edit-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = parseInt(e.currentTarget.dataset.id);
+          editQuestion(id);
+        });
+      });
+
+      document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = parseInt(e.currentTarget.dataset.id);
+          deleteQuestion(id);
+        });
+      });
+    }
+
+    function editQuestion(id) {
+      const q = questions.find(q => q.id === id);
+      if (q) {
+        editingQuestionId = id;
+        document.getElementById("formTitle").textContent = "Edit Question";
+        document.getElementById("questionText").value = q.question;
+        document.getElementById("questionType").value = q.type;
+        document.getElementById("category").value = q.category || "";
+
+        if (q.type === "truefalse") {
+          document.querySelector(`input[name="tfCorrect"][value="${q.correctAnswer}"]`).checked = true;
+        } else {
+          document.querySelector(`input[name="correct"][value="${q.correctAnswer}"]`).checked = true;
+          const optionInputs = document.querySelectorAll(".option-text");
+          q.options.forEach((opt, index) => {
+            if (optionInputs[index]) optionInputs[index].value = opt;
+          });
+        }
+
+        questionType.dispatchEvent(new Event("change"));
+        questionForm.style.display = "block";
+        quizMode.style.display = "none";
+        resultsMode.style.display = "none";
+        document.getElementById("questionList").style.display = "none";
+      }
+    }
+
+    function deleteQuestion(id) {
+      if (confirm("Are you sure you want to delete this question?")) {
+        questions = questions.filter(q => q.id !== id);
+        saveQuestions();
+        loadQuestions();
+        showStatus("Question deleted.", "success");
+      }
+    }
+
+    function startQuiz() {
+      questionForm.style.display = "none";
+      document.getElementById("questionList").style.display = "none";
+      resultsMode.style.display = "none";
+      quizMode.style.display = "block";
+      displayQuestion();
+    }
+
+    function displayQuestion() {
+      const q = quizQuestions[currentQuestionIndex];
+      questionContent.textContent = q.question;
+
+      optionsContent.innerHTML = "";
+      q.options.forEach((option, index) => {
+        const optionElement = document.createElement("div");
+        optionElement.style.cssText = "margin: 0.5rem 0;";
+        optionElement.innerHTML = `
+          <label style="display: block; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">
+            <input type="radio" name="quizOption" value="${index}" style="margin-right: 0.5rem;">
+            ${option}
+          </label>
+        `;
+        optionsContent.appendChild(optionElement);
+      });
+
+      progressText.textContent = `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
+      nextBtn.disabled = true;
+
+      // Enable next button when option selected
+      document.querySelectorAll('input[name="quizOption"]').forEach(radio => {
+        radio.addEventListener("change", () => {
+          nextBtn.disabled = false;
+        });
+      });
+    }
+
+    function showResults() {
+      quizMode.style.display = "none";
+      resultsMode.style.display = "block";
+
+      let correct = 0;
+      let resultsHtml = "<div style='text-align: left; margin-top: 1rem;'>";
+
+      quizQuestions.forEach((q, index) => {
+        const userAnswer = userAnswers[index];
+        const isCorrect = userAnswer === q.correctAnswer;
+        if (isCorrect) correct++;
+
+        resultsHtml += `
+          <div style="margin-bottom: 1rem; padding: 0.5rem; border: 1px solid ${isCorrect ? '#28a745' : '#dc3545'}; border-radius: 4px;">
+            <div><strong>Q${index + 1}:</strong> ${q.question}</div>
+            <div>Your answer: ${userAnswer === -1 ? 'No answer' : q.options[userAnswer]}</div>
+            <div>Correct answer: ${q.options[q.correctAnswer]}</div>
+            <div style="color: ${isCorrect ? '#28a745' : '#dc3545'};">${isCorrect ? '✓ Correct' : '✗ Incorrect'}</div>
+          </div>
+        `;
+      });
+
+      resultsHtml += "</div>";
+
+      scoreDisplay.textContent = `${correct} / ${quizQuestions.length}`;
+      detailedResults.innerHTML = resultsHtml;
+    }
+
+    function endQuiz() {
+      quizMode.style.display = "none";
+      resultsMode.style.display = "none";
+      document.getElementById("questionList").style.display = "block";
+    }
+
+    // Helper function to show status messages
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = "";
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hash Generator - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hash-generator">
+      <div class="container">
+        <h2>Hash Generator</h2>
+        <p>
+          Generate cryptographic hashes for your text using MD5, SHA-256, and SHA-512 algorithms. Perfect for checksums, password hashing, and data integrity verification.
+        </p>
+
+        <div class="hash-input-area" style="margin-bottom: 2rem;">
+          <label for="textInput" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #444;">Enter text to hash:</label>
+          <textarea id="textInput" rows="4" placeholder="Enter the text you want to hash..." style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; resize: vertical;"></textarea>
+          <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Maximum 10000 characters. The hash will be generated using the selected algorithm.</p>
+        </div>
+
+        <div class="hash-controls" style="margin-bottom: 2rem; text-align: center;">
+          <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <label for="hashAlgorithm" style="font-weight: 500; color: #444; margin-bottom: 0.5rem;">Hash Algorithm</label>
+              <select id="hashAlgorithm" style="width: 150px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="md5">MD5</option>
+                <option value="sha256" selected>SHA-256</option>
+                <option value="sha512">SHA-512</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
+            <button id="generateBtn" class="btn">
+              <i class="fas fa-hashtag"></i> Generate Hash
+            </button>
+            <button id="copyBtn" class="btn" disabled>
+              <i class="fas fa-copy"></i> Copy Hash
+            </button>
+            <button id="clearBtn" class="btn">
+              <i class="fas fa-trash"></i> Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="hash-results" style="margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+            <div class="hash-result">
+              <h3 style="color: #444; margin-bottom: 0.5rem;">MD5</h3>
+              <div id="md5Result" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 1rem; font-family: monospace; font-size: 0.9rem; word-break: break-all; color: #666;">No hash generated</div>
+            </div>
+            <div class="hash-result">
+              <h3 style="color: #444; margin-bottom: 0.5rem;">SHA-256</h3>
+              <div id="sha256Result" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 1rem; font-family: monospace; font-size: 0.9rem; word-break: break-all; color: #666;">No hash generated</div>
+            </div>
+            <div class="hash-result">
+              <h3 style="color: #444; margin-bottom: 0.5rem;">SHA-512</h3>
+              <div id="sha512Result" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 1rem; font-family: monospace; font-size: 0.9rem; word-break: break-all; color: #666;">No hash generated</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hash-info"
+          style="background: #f0f8ff; border: 1px solid #b3d9ff; border-radius: 6px; padding: 1.5rem; text-align: center;">
+          <h3 style="color: #444; margin-bottom: 1rem;">About Hash Functions</h3>
+          <p style="color: #666; margin-bottom: 0.5rem;">Hash functions convert input data of any size into a fixed-size string of characters.</p>
+          <p style="color: #666; margin-bottom: 0.5rem;">MD5 is fast but considered insecure for cryptographic purposes.</p>
+          <p style="color: #666; margin-bottom: 0.5rem;">SHA-256 and SHA-512 are secure hash algorithms recommended for most applications.</p>
+          <p style="color: #666;">Hash functions are one-way: you cannot recover the original text from the hash.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script>
+    // DOM Elements
+    const textInput = document.getElementById('textInput');
+    const hashAlgorithm = document.getElementById('hashAlgorithm');
+    const generateBtn = document.getElementById('generateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const md5Result = document.getElementById('md5Result');
+    const sha256Result = document.getElementById('sha256Result');
+    const sha512Result = document.getElementById('sha512Result');
+
+    let currentHash = '';
+
+    // Generate hash
+    function generateHash(text, algorithm) {
+      switch (algorithm) {
+        case 'md5':
+          return CryptoJS.MD5(text).toString();
+        case 'sha256':
+          return CryptoJS.SHA256(text).toString();
+        case 'sha512':
+          return CryptoJS.SHA512(text).toString();
+        default:
+          return '';
+      }
+    }
+
+    // Generate all hashes
+    function generateAllHashes(text) {
+      const md5 = generateHash(text, 'md5');
+      const sha256 = generateHash(text, 'sha256');
+      const sha512 = generateHash(text, 'sha512');
+
+      md5Result.textContent = md5;
+      md5Result.style.color = '#333';
+      sha256Result.textContent = sha256;
+      sha256Result.style.color = '#333';
+      sha512Result.textContent = sha512;
+      sha512Result.style.color = '#333';
+
+      // Set current hash for copying
+      currentHash = generateHash(text, hashAlgorithm.value);
+    }
+
+    // Generate button
+    generateBtn.addEventListener('click', () => {
+      const text = textInput.value.trim();
+      if (!text) {
+        alert('Please enter some text to hash.');
+        return;
+      }
+
+      if (text.length > 10000) {
+        alert('Text is too long. Maximum 10000 characters allowed.');
+        return;
+      }
+
+      generateAllHashes(text);
+      copyBtn.disabled = false;
+    });
+
+    // Copy button
+    copyBtn.addEventListener('click', async () => {
+      if (!currentHash) return;
+
+      try {
+        await navigator.clipboard.writeText(currentHash);
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => {
+          copyBtn.innerHTML = originalText;
+        }, 2000);
+      } catch (err) {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = currentHash;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => {
+          copyBtn.innerHTML = originalText;
+        }, 2000);
+      }
+    });
+
+    // Clear button
+    clearBtn.addEventListener('click', () => {
+      textInput.value = '';
+      md5Result.textContent = 'No hash generated';
+      md5Result.style.color = '#666';
+      sha256Result.textContent = 'No hash generated';
+      sha256Result.style.color = '#666';
+      sha512Result.textContent = 'No hash generated';
+      sha512Result.style.color = '#666';
+      copyBtn.disabled = true;
+      currentHash = '';
+    });
+
+    // Algorithm change
+    hashAlgorithm.addEventListener('change', () => {
+      if (textInput.value.trim()) {
+        currentHash = generateHash(textInput.value.trim(), hashAlgorithm.value);
+      }
+    });
+
+    // Character counter
+    textInput.addEventListener('input', function () {
+      const length = this.value.length;
+      if (length > 10000) {
+        this.value = this.value.substring(0, 10000);
+        alert('Maximum 10000 characters reached.');
+      }
+    });
+  </script>
+</body>
+
+</html>

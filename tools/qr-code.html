@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Generator - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="qr-code">
+      <div class="container">
+        <h2>QR Code Generator</h2>
+        <p>
+          Generate QR codes for URLs, text, or any data. Perfect for sharing links, contact information, or custom
+          messages.
+        </p>
+
+        <div class="qr-input-area" style="margin-bottom: 2rem;">
+          <label for="qrText" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #444;">Enter text
+            or URL:</label>
+          <textarea id="qrText" rows="4" placeholder="Enter the text, URL, or data to encode in the QR code..."
+            style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; resize: vertical;"></textarea>
+          <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Maximum 1000 characters. The QR code will
+            encode this data.</p>
+        </div>
+
+        <div class="qr-controls" style="margin-bottom: 2rem; text-align: center;">
+          <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <label for="qrSize" style="font-weight: 500; color: #444; margin-bottom: 0.5rem;">Size</label>
+              <select id="qrSize" style="width: 120px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="200">Small</option>
+                <option value="300" selected>Medium</option>
+                <option value="400">Large</option>
+                <option value="500">Extra Large</option>
+              </select>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <label for="qrFormat" style="font-weight: 500; color: #444; margin-bottom: 0.5rem;">Format</label>
+              <select id="qrFormat" style="width: 120px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="png" selected>PNG</option>
+                <option value="jpg">JPG</option>
+                <option value="svg">SVG</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
+            <button id="generateBtn" class="btn">
+              <i class="fas fa-qrcode"></i> Generate QR Code
+            </button>
+            <button id="downloadBtn" class="btn" disabled>
+              <i class="fas fa-download"></i> Download
+            </button>
+            <button id="clearBtn" class="btn">
+              <i class="fas fa-trash"></i> Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="qr-display" style="text-align: center; margin-bottom: 2rem;">
+          <div id="qrContainer"
+            style="display: inline-block; padding: 2rem; border: 2px dashed #ddd; border-radius: 6px; background: #f9f9f9; min-height: 200px; min-width: 200px;">
+            <i class="fas fa-qrcode" style="font-size: 4rem; color: #ccc; margin-bottom: 1rem;"></i>
+            <p style="color: #666;">QR code will appear here</p>
+          </div>
+        </div>
+
+        <div class="qr-info"
+          style="background: #f0f8ff; border: 1px solid #b3d9ff; border-radius: 6px; padding: 1.5rem; text-align: center;">
+          <h3 style="color: #444; margin-bottom: 1rem;">How it works</h3>
+          <p style="color: #666; margin-bottom: 0.5rem;">Enter any text or URL and click Generate to create a QR code.
+          </p>
+          <p style="color: #666; margin-bottom: 0.5rem;">QR codes can store up to 4,296 characters of data.</p>
+          <p style="color: #666;">Download your QR code in PNG, JPG, or SVG format.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.js"
+    integrity="sha512-is1ls2rgwpFZyixqKFEExPHVUUL+pPkBEPw47s/6NDQ4n1m6T/ySeDW3p54jp45z2EJ0RSOgilqee1WhtelXfA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    // DOM Elements
+    const qrText = document.getElementById('qrText');
+    const qrSize = document.getElementById('qrSize');
+    const qrFormat = document.getElementById('qrFormat');
+    const generateBtn = document.getElementById('generateBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const qrContainer = document.getElementById('qrContainer');
+
+    let qrCode = null;
+
+    // Generate QR Code
+    generateBtn.addEventListener('click', () => {
+      const text = qrText.value.trim();
+      if (!text) {
+        alert('Please enter some text or URL to generate a QR code.');
+        return;
+      }
+
+      if (text.length > 1000) {
+        alert('Text is too long. Maximum 1000 characters allowed.');
+        return;
+      }
+
+      // Clear previous QR code
+      qrContainer.innerHTML = '';
+
+      // Generate new QR code
+      const size = parseInt(qrSize.value);
+      qrCode = new QRCode(qrContainer, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H,
+        useSVG: false
+      });
+
+      // Enable download button after generation
+      setTimeout(() => {
+        downloadBtn.disabled = false;
+      }, 500);
+    });
+
+    // Download QR Code
+    downloadBtn.addEventListener('click', () => {
+      if (!qrCode) return;
+
+      const canvas = qrContainer.querySelector('canvas');
+      if (!canvas) return;
+
+      const format = qrFormat.value;
+      const link = document.createElement('a');
+
+      if (format === 'png') {
+        link.href = canvas.toDataURL('image/png');
+        link.download = 'qr-code.png';
+      } else if (format === 'jpg') {
+        link.href = canvas.toDataURL('image/jpeg', 0.9);
+        link.download = 'qr-code.jpg';
+      } else if (format === 'svg') {
+        // For SVG, we'd need a different library or conversion
+        alert('SVG download not implemented yet. Please use PNG or JPG.');
+        return;
+      }
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    // Clear
+    clearBtn.addEventListener('click', () => {
+      qrText.value = '';
+      qrContainer.innerHTML = '<i class="fas fa-qrcode" style="font-size: 4rem; color: #ccc; margin-bottom: 1rem;"></i><p style="color: #666;">QR code will appear here</p>';
+      downloadBtn.disabled = true;
+      qrCode = null;
+    });
+
+    // Character counter
+    qrText.addEventListener('input', function () {
+      const length = this.value.length;
+      if (length > 1000) {
+        this.value = this.value.substring(0, 1000);
+        alert('Maximum 1000 characters reached.');
+      }
+    });
+  </script>
+</body>
+
+</html>

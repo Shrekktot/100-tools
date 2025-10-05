@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Zone Converter - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="timezone-converter">
+      <div class="container">
+        <h2>Time Zone Converter</h2>
+        <p>Convert date and time between different time zones.</p>
+
+        <div class="converter-controls" style="margin-bottom: 2rem; text-align: center;">
+          <label for="inputDateTime" style="display: none;">Date and Time</label>
+          <input type="datetime-local" id="inputDateTime" aria-label="Date and Time" style="padding: 0.5rem; margin-right: 1rem; border: 1px solid #ddd; border-radius: 4px;" />
+          <label for="fromTimeZone" style="display: none;">From Time Zone</label>
+          <select id="fromTimeZone" title="From Time Zone" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; margin-right: 1rem;">
+            <!-- Time zones will be populated dynamically -->
+          </select>
+          <label for="toTimeZone" style="display: none;">To Time Zone</label>
+          <select id="toTimeZone" title="To Time Zone" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            <!-- Time zones will be populated dynamically -->
+          </select>
+          <button id="convertBtn" class="btn" style="margin-left: 1rem;">
+            <i class="fas fa-exchange-alt"></i> Convert
+          </button>
+        </div>
+
+        <div class="result" style="text-align: center; font-size: 1.5rem; font-weight: 600; color: #333;">
+          <span id="resultText">Select date/time and time zones to convert.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <script>
+    const { DateTime } = luxon;
+
+    const inputDateTime = document.getElementById('inputDateTime');
+    const fromTimeZone = document.getElementById('fromTimeZone');
+    const toTimeZone = document.getElementById('toTimeZone');
+    const convertBtn = document.getElementById('convertBtn');
+    const resultText = document.getElementById('resultText');
+
+    // List of common time zones
+    const timeZones = [
+      'UTC',
+      'America/New_York',
+      'America/Chicago',
+      'America/Denver',
+      'America/Los_Angeles',
+      'Europe/London',
+      'Europe/Paris',
+      'Europe/Berlin',
+      'Asia/Tokyo',
+      'Asia/Shanghai',
+      'Asia/Kolkata',
+      'Australia/Sydney',
+      'Pacific/Auckland'
+    ];
+
+    // Populate time zone dropdowns
+    function populateTimeZones() {
+      timeZones.forEach(tz => {
+        const option1 = document.createElement('option');
+        option1.value = tz;
+        option1.textContent = tz;
+        fromTimeZone.appendChild(option1);
+
+        const option2 = document.createElement('option');
+        option2.value = tz;
+        option2.textContent = tz;
+        toTimeZone.appendChild(option2);
+      });
+
+      fromTimeZone.value = 'UTC';
+      toTimeZone.value = 'America/New_York';
+    }
+
+    // Convert time zones
+    function convertTimeZone(dateTimeStr, fromTz, toTz) {
+      if (!dateTimeStr) return null;
+      const dt = DateTime.fromISO(dateTimeStr, { zone: fromTz });
+      if (!dt.isValid) return null;
+      const converted = dt.setZone(toTz);
+      return converted.toLocaleString(DateTime.DATETIME_FULL);
+    }
+
+    // Event listener for convert button
+    convertBtn.addEventListener('click', () => {
+      const dateTimeStr = inputDateTime.value;
+      const fromTz = fromTimeZone.value;
+      const toTz = toTimeZone.value;
+
+      if (!dateTimeStr) {
+        resultText.textContent = 'Please select a date and time.';
+        return;
+      }
+
+      if (fromTz === toTz) {
+        resultText.textContent = `Same time zone selected. Date/time: ${dateTimeStr}`;
+        return;
+      }
+
+      const converted = convertTimeZone(dateTimeStr, fromTz, toTz);
+      if (!converted) {
+        resultText.textContent = 'Invalid date/time or time zone.';
+      } else {
+        resultText.textContent = `Converted time: ${converted}`;
+      }
+    });
+
+    // Initialize
+    populateTimeZones();
+  </script>
+</body>
+
+</html>

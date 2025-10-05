@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Converter - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="image-converter">
+      <div class="container">
+        <h2>Image Converter Tool</h2>
+        <p>
+          Convert your images between different formats. Supports JPG, PNG, and WebP conversions.
+        </p>
+
+        <div class="upload-area" id="uploadArea">
+          <label for="imageInput" class="file-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Upload Your Image</h3>
+            <p>Click to browse or drag and drop your image here</p>
+            <p>Supports JPG, PNG, and WebP formats</p>
+          </label>
+          <input type="file" id="imageInput" accept="image/*" />
+        </div>
+
+        <div class="conversion-controls" style="margin-bottom: 2rem; text-align: center;">
+          <label for="formatSelect" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #444;">Convert to:</label>
+          <select id="formatSelect" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem;">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+          <button id="convertBtn" class="btn" disabled style="margin-top: 1rem;">
+            <i class="fas fa-exchange-alt"></i> Convert Image
+          </button>
+        </div>
+
+        <div class="result-area">
+          <div class="image-container">
+            <h3>Original Image</h3>
+            <div class="placeholder" id="originalPlaceholder">
+              <i class="fas fa-image"></i>
+              <p>Original image will appear here</p>
+            </div>
+            <img id="originalImage" src="" alt="Original" style="display: none" />
+            <p id="originalInfo" style="color: #666; font-size: 0.9rem;"></p>
+          </div>
+          <div class="image-container">
+            <h3>Converted Image</h3>
+            <div class="placeholder" id="convertedPlaceholder">
+              <i class="fas fa-exchange-alt"></i>
+              <p>Converted image will appear here</p>
+            </div>
+            <img id="convertedImage" src="" alt="Converted" style="display: none" />
+            <p id="convertedInfo" style="color: #666; font-size: 0.9rem;"></p>
+            <a id="downloadLink" href="" download="converted-image.jpg" style="display: none" class="btn">
+              <i class="fas fa-download"></i> Download Converted Image
+            </a>
+          </div>
+        </div>
+
+        <div id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // DOM Elements
+    const fileInput = document.getElementById("imageInput");
+    const convertBtn = document.getElementById("convertBtn");
+    const formatSelect = document.getElementById("formatSelect");
+    const originalImage = document.getElementById("originalImage");
+    const convertedImage = document.getElementById("convertedImage");
+    const downloadLink = document.getElementById("downloadLink");
+    const status = document.getElementById("status");
+    const uploadArea = document.getElementById("uploadArea");
+    const originalPlaceholder = document.getElementById("originalPlaceholder");
+    const convertedPlaceholder = document.getElementById("convertedPlaceholder");
+    const fileLabel = document.querySelector(".file-label");
+    const originalInfo = document.getElementById("originalInfo");
+    const convertedInfo = document.getElementById("convertedInfo");
+
+    let originalFile = null;
+
+    // File input change handler
+    fileInput.addEventListener("change", function () {
+      if (this.files && this.files[0]) {
+        const file = this.files[0];
+        originalFile = file;
+
+        // Validate file type
+        if (!file.type.match("image.*")) {
+          showStatus("Please select a valid image file (JPG, PNG, WebP, etc.)", "error");
+          return;
+        }
+
+        // Validate file size (max 50MB)
+        if (file.size > 50 * 1024 * 1024) {
+          showStatus("File size too large. Please select an image under 50MB.", "error");
+          return;
+        }
+
+        // Display file name and size
+        fileLabel.querySelector("h3").textContent = file.name;
+        fileLabel.querySelector("p").textContent = `Size: ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+
+        // Enable convert button
+        convertBtn.disabled = false;
+
+        // Display original image preview
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          originalImage.src = e.target.result;
+          originalImage.style.display = "block";
+          originalPlaceholder.style.display = "none";
+          const format = file.type.split('/')[1].toUpperCase();
+          originalInfo.textContent = `Format: ${format} | Size: ${(file.size / 1024).toFixed(2)} KB`;
+        };
+        reader.readAsDataURL(file);
+
+        // Hide converted image
+        convertedImage.style.display = "none";
+        convertedPlaceholder.style.display = "flex";
+        convertedInfo.textContent = "";
+        downloadLink.style.display = "none";
+
+        showStatus("Image loaded! Select format and click convert.", "success");
+      }
+    });
+
+    // Drag and drop functionality
+    ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, highlight, false);
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight() {
+      uploadArea.classList.add("highlight");
+    }
+
+    function unhighlight() {
+      uploadArea.classList.remove("highlight");
+    }
+
+    uploadArea.addEventListener("drop", handleDrop, false);
+
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      fileInput.files = files;
+
+      // Trigger change event
+      const event = new Event("change");
+      fileInput.dispatchEvent(event);
+    }
+
+    // Convert button handler
+    convertBtn.addEventListener("click", async () => {
+      if (!originalFile) {
+        showStatus("Please select an image file.", "error");
+        return;
+      }
+
+      const targetFormat = formatSelect.value;
+      showStatus("Converting image...", "processing");
+      convertBtn.disabled = true;
+      convertBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Converting...';
+
+      try {
+        const convertedBlob = await convertImage(originalFile, targetFormat);
+        const convertedUrl = URL.createObjectURL(convertedBlob);
+
+        // Display converted image
+        convertedImage.src = convertedUrl;
+        convertedImage.style.display = "block";
+        convertedPlaceholder.style.display = "none";
+
+        // Show info
+        const formatName = targetFormat.split('/')[1].toUpperCase();
+        convertedInfo.textContent = `Format: ${formatName} | Size: ${(convertedBlob.size / 1024).toFixed(2)} KB`;
+
+        // Set up download link
+        downloadLink.href = convertedUrl;
+        downloadLink.style.display = "inline-block";
+
+        // Determine file extension
+        let ext = 'jpg';
+        if (targetFormat === 'image/png') ext = 'png';
+        else if (targetFormat === 'image/webp') ext = 'webp';
+        downloadLink.download = `converted-image.${ext}`;
+
+        showStatus("Image converted successfully!", "success");
+      } catch (error) {
+        showStatus("Error converting image: " + error.message, "error");
+      } finally {
+        convertBtn.disabled = false;
+        convertBtn.innerHTML = '<i class="fas fa-exchange-alt"></i> Convert Image';
+      }
+    });
+
+    // Convert image function using Canvas
+    function convertImage(file, targetFormat) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+
+          // Set canvas size to image size
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          // Draw image to canvas
+          ctx.drawImage(img, 0, 0);
+
+          // Convert to blob with specified format
+          canvas.toBlob(resolve, targetFormat, 0.9);
+        };
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    // Helper function to show status messages
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = "";
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard Creator - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="flashcard-creator">
+      <div class="container">
+        <h2>Flashcard Creator and Study Tool</h2>
+        <p>
+          Create and study flashcards to enhance your learning. Add questions on the front and answers on the back.
+        </p>
+
+        <div class="flashcard-controls" style="margin-bottom: 2rem; text-align: center;">
+          <button id="addCardBtn" class="btn" style="margin-right: 1rem;">
+            <i class="fas fa-plus"></i> Add New Card
+          </button>
+          <button id="studyModeBtn" class="btn">
+            <i class="fas fa-play"></i> Study Mode
+          </button>
+        </div>
+
+        <div id="cardForm" style="display: none; background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 1.5rem; margin-bottom: 2rem;">
+          <h3 id="formTitle">Add New Flashcard</h3>
+          <form id="flashcardForm">
+            <div style="margin-bottom: 1rem;">
+              <label for="frontText" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Front (Question):</label>
+              <textarea id="frontText" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="Enter the question or term"></textarea>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label for="backText" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Back (Answer):</label>
+              <textarea id="backText" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="Enter the answer or definition"></textarea>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label for="category" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Category:</label>
+              <input type="text" id="category" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="e.g., Math, History, Language" />
+            </div>
+            <div style="text-align: right;">
+              <button type="button" id="cancelBtn" class="btn" style="margin-right: 1rem;">Cancel</button>
+              <button type="submit" class="btn">Save Card</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="studyMode" style="display: none; text-align: center;">
+          <div class="flashcard-display" style="background: #fff; border: 2px solid #ddd; border-radius: 8px; padding: 2rem; margin: 0 auto; max-width: 500px; min-height: 200px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+            <div id="cardContent" style="font-size: 1.5rem; text-align: center;"></div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <button id="flipBtn" class="btn" style="margin-right: 1rem;">
+              <i class="fas fa-sync-alt"></i> Flip Card
+            </button>
+            <button id="knownBtn" class="btn" style="background: #28a745; margin-right: 1rem;">
+              <i class="fas fa-check"></i> I Know It
+            </button>
+            <button id="unknownBtn" class="btn" style="background: #dc3545;">
+              <i class="fas fa-times"></i> Need Review
+            </button>
+          </div>
+          <div style="margin-top: 1rem;">
+            <p id="progressText" style="color: #666;">Card 1 of 10</p>
+          </div>
+          <button id="exitStudyBtn" class="btn" style="margin-top: 1rem;">
+            <i class="fas fa-stop"></i> Exit Study Mode
+          </button>
+        </div>
+
+        <div id="cardList">
+          <h3>Your Flashcards</h3>
+          <div id="cardsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;">
+            <!-- Cards will be dynamically added here -->
+          </div>
+        </div>
+
+        <div id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // DOM Elements
+    const addCardBtn = document.getElementById("addCardBtn");
+    const studyModeBtn = document.getElementById("studyModeBtn");
+    const cardForm = document.getElementById("cardForm");
+    const flashcardForm = document.getElementById("flashcardForm");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const studyMode = document.getElementById("studyMode");
+    const cardContent = document.getElementById("cardContent");
+    const flipBtn = document.getElementById("flipBtn");
+    const knownBtn = document.getElementById("knownBtn");
+    const unknownBtn = document.getElementById("unknownBtn");
+    const exitStudyBtn = document.getElementById("exitStudyBtn");
+    const progressText = document.getElementById("progressText");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const status = document.getElementById("status");
+
+    let flashcards = JSON.parse(localStorage.getItem("flashcards")) || [];
+    let currentCardIndex = 0;
+    let studyCards = [];
+    let isFlipped = false;
+    let editingCardId = null;
+
+    // Load flashcards on page load
+    loadFlashcards();
+
+    // Add card button
+    addCardBtn.addEventListener("click", () => {
+      editingCardId = null;
+      document.getElementById("formTitle").textContent = "Add New Flashcard";
+      flashcardForm.reset();
+      cardForm.style.display = "block";
+      studyMode.style.display = "none";
+      document.getElementById("cardList").style.display = "none";
+    });
+
+    // Cancel button
+    cancelBtn.addEventListener("click", () => {
+      cardForm.style.display = "none";
+      document.getElementById("cardList").style.display = "block";
+    });
+
+    // Form submit
+    flashcardForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const front = document.getElementById("frontText").value.trim();
+      const back = document.getElementById("backText").value.trim();
+      const category = document.getElementById("category").value.trim();
+
+      if (!front || !back) {
+        showStatus("Please fill in both front and back of the card.", "error");
+        return;
+      }
+
+      if (editingCardId !== null) {
+        const card = flashcards.find(c => c.id === editingCardId);
+        if (card) {
+          card.front = front;
+          card.back = back;
+          card.category = category;
+        }
+      } else {
+        const newCard = {
+          id: Date.now(),
+          front,
+          back,
+          category,
+          created: new Date().toISOString()
+        };
+        flashcards.push(newCard);
+      }
+
+      saveFlashcards();
+      loadFlashcards();
+      cardForm.style.display = "none";
+      document.getElementById("cardList").style.display = "block";
+      showStatus("Flashcard saved successfully!", "success");
+    });
+
+    // Study mode button
+    studyModeBtn.addEventListener("click", () => {
+      if (flashcards.length === 0) {
+        showStatus("Please add some flashcards first.", "error");
+        return;
+      }
+      studyCards = [...flashcards];
+      currentCardIndex = 0;
+      isFlipped = false;
+      startStudyMode();
+    });
+
+    // Flip button
+    flipBtn.addEventListener("click", () => {
+      isFlipped = !isFlipped;
+      displayCurrentCard();
+    });
+
+    // Known button
+    knownBtn.addEventListener("click", () => {
+      studyCards.splice(currentCardIndex, 1);
+      if (studyCards.length === 0) {
+        endStudyMode();
+        showStatus("Study session completed! All cards reviewed.", "success");
+        return;
+      }
+      if (currentCardIndex >= studyCards.length) {
+        currentCardIndex = studyCards.length - 1;
+      }
+      isFlipped = false;
+      displayCurrentCard();
+    });
+
+    // Unknown button
+    unknownBtn.addEventListener("click", () => {
+      currentCardIndex = (currentCardIndex + 1) % studyCards.length;
+      isFlipped = false;
+      displayCurrentCard();
+    });
+
+    // Exit study mode
+    exitStudyBtn.addEventListener("click", () => {
+      endStudyMode();
+    });
+
+    // Functions
+    function saveFlashcards() {
+      localStorage.setItem("flashcards", JSON.stringify(flashcards));
+    }
+
+    function loadFlashcards() {
+      cardsContainer.innerHTML = "";
+      if (flashcards.length === 0) {
+        cardsContainer.innerHTML = "<p style='text-align: center; color: #666; grid-column: 1 / -1;'>No flashcards yet. Click 'Add New Card' to get started!</p>";
+        return;
+      }
+
+      flashcards.forEach(card => {
+        const cardElement = document.createElement("div");
+        cardElement.className = "flashcard-item";
+        cardElement.style.cssText = "border: 1px solid #ddd; border-radius: 6px; padding: 1rem; background: #fff; position: relative;";
+        cardElement.innerHTML = `
+          <div style="margin-bottom: 0.5rem;">
+            <strong>Front:</strong> ${card.front.length > 50 ? card.front.substring(0, 50) + "..." : card.front}
+          </div>
+          <div style="margin-bottom: 0.5rem;">
+            <strong>Back:</strong> ${card.back.length > 50 ? card.back.substring(0, 50) + "..." : card.back}
+          </div>
+          ${card.category ? `<div style="color: #666; font-size: 0.9rem;"><strong>Category:</strong> ${card.category}</div>` : ""}
+          <div style="position: absolute; top: 8px; right: 8px;">
+            <button class="edit-btn" data-id="${card.id}" style="background: none; border: none; cursor: pointer; color: #007bff; margin-right: 0.5rem;"><i class="fas fa-edit"></i></button>
+            <button class="delete-btn" data-id="${card.id}" style="background: none; border: none; cursor: pointer; color: #dc3545;"><i class="fas fa-trash"></i></button>
+          </div>
+        `;
+        cardsContainer.appendChild(cardElement);
+      });
+
+      // Add event listeners for edit and delete
+      document.querySelectorAll(".edit-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = parseInt(e.currentTarget.dataset.id);
+          editCard(id);
+        });
+      });
+
+      document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = parseInt(e.currentTarget.dataset.id);
+          deleteCard(id);
+        });
+      });
+    }
+
+    function editCard(id) {
+      const card = flashcards.find(c => c.id === id);
+      if (card) {
+        editingCardId = id;
+        document.getElementById("formTitle").textContent = "Edit Flashcard";
+        document.getElementById("frontText").value = card.front;
+        document.getElementById("backText").value = card.back;
+        document.getElementById("category").value = card.category || "";
+        cardForm.style.display = "block";
+        studyMode.style.display = "none";
+        document.getElementById("cardList").style.display = "none";
+      }
+    }
+
+    function deleteCard(id) {
+      if (confirm("Are you sure you want to delete this flashcard?")) {
+        flashcards = flashcards.filter(c => c.id !== id);
+        saveFlashcards();
+        loadFlashcards();
+        showStatus("Flashcard deleted.", "success");
+      }
+    }
+
+    function startStudyMode() {
+      cardForm.style.display = "none";
+      document.getElementById("cardList").style.display = "none";
+      studyMode.style.display = "block";
+      displayCurrentCard();
+    }
+
+    function displayCurrentCard() {
+      if (studyCards.length === 0) return;
+      const card = studyCards[currentCardIndex];
+      cardContent.textContent = isFlipped ? card.back : card.front;
+      progressText.textContent = `Card ${currentCardIndex + 1} of ${studyCards.length}`;
+    }
+
+    function endStudyMode() {
+      studyMode.style.display = "none";
+      document.getElementById("cardList").style.display = "block";
+    }
+
+    // Helper function to show status messages
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = "";
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+  </script>
+</body>
+
+</html>

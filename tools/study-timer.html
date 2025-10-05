@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Timer - Justin Robles Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Professional 100 Tools"></a>
+      <ul>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Tools <i class="fas fa-caret-down"></i></a>
+          <div class="dropdown-content">
+            <div class="dropdown-column">
+              <div class="category">Image Tools</div>
+              <a href="bg-remover.html"><i class="fas fa-magic"></i> BG Remover</a>
+              <a href="image-compressor.html"><i class="fas fa-compress"></i> Image Compressor</a>
+              <a href="image-resize.html"><i class="fas fa-expand"></i> Image Resizer</a>
+              <a href="image-converter.html"><i class="fas fa-exchange-alt"></i> Image Converter</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Productivity Tools</div>
+              <a href="gantt-chart.html"><i class="fas fa-chart-bar"></i> Gantt Chart Generator</a>
+              <a href="text-speech.html"><i class="fas fa-volume-up"></i> Text to Speech</a>
+              <a href="qr-code.html"><i class="fas fa-qrcode"></i> QR Code Generator</a>
+              <a href="qr-scanner.html"><i class="fas fa-camera"></i> QR Scanner</a>
+              <a href="url-shortener.html"><i class="fas fa-link"></i> URL Shortener</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Learning Tools</div>
+              <a href="flashcard-creator.html"><i class="fas fa-brain"></i> Flashcard Creator</a>
+              <a href="quiz-generator.html"><i class="fas fa-question-circle"></i> Quiz Generator</a>
+              <a href="study-timer.html"><i class="fas fa-clock"></i> Study Timer</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Security and Privacy Tools</div>
+              <a href="password-generator.html"><i class="fas fa-key"></i> Password Generator</a>
+              <a href="password-strength-checker.html"><i class="fas fa-shield-alt"></i> Password Strength Checker</a>
+              <a href="hash-generator.html"><i class="fas fa-hashtag"></i> Hash Generator</a>
+            </div>
+            <div class="dropdown-column">
+              <div class="category">Unit Conversion Tools</div>
+              <a href="unit-converter.html"><i class="fas fa-ruler"></i> Unit Converter</a>
+              <a href="currency-converter.html"><i class="fas fa-dollar-sign"></i> Currency Converter</a>
+              <a href="timezone-converter.html"><i class="fas fa-clock"></i> Time Zone Converter</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="study-timer">
+      <div class="container">
+        <h2>Study Timer with Pomodoro Technique</h2>
+        <p>
+          Boost your productivity with focused study sessions. Use the Pomodoro technique: 25 minutes of work followed by a 5-minute break.
+        </p>
+
+        <div class="timer-settings" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 1.5rem; margin-bottom: 2rem; text-align: center;">
+          <h3>Timer Settings</h3>
+          <div style="display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap;">
+            <div>
+              <label for="workTime" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Work Duration (minutes):</label>
+              <input type="number" id="workTime" min="1" max="60" value="25" style="width: 80px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; text-align: center;">
+            </div>
+            <div>
+              <label for="breakTime" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Break Duration (minutes):</label>
+              <input type="number" id="breakTime" min="1" max="30" value="5" style="width: 80px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; text-align: center;">
+            </div>
+            <div>
+              <label for="longBreakTime" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Long Break (minutes):</label>
+              <input type="number" id="longBreakTime" min="1" max="60" value="15" style="width: 80px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; text-align: center;">
+            </div>
+            <div>
+              <label for="sessionsUntilLongBreak" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Sessions until Long Break:</label>
+              <input type="number" id="sessionsUntilLongBreak" min="1" max="10" value="4" style="width: 80px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; text-align: center;">
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-display" style="text-align: center; margin-bottom: 2rem;">
+          <div class="timer-circle" style="width: 250px; height: 250px; border: 8px solid #ddd; border-radius: 50%; margin: 0 auto 2rem; position: relative; display: flex; align-items: center; justify-content: center;">
+            <div id="timerText" style="font-size: 3rem; font-weight: bold; color: #333;">25:00</div>
+            <div id="sessionType" style="position: absolute; bottom: 20px; font-size: 1.2rem; color: #666;">Work Session</div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="startBtn" class="btn" style="margin-right: 1rem;">
+              <i class="fas fa-play"></i> Start
+            </button>
+            <button id="pauseBtn" class="btn" disabled style="margin-right: 1rem;">
+              <i class="fas fa-pause"></i> Pause
+            </button>
+            <button id="resetBtn" class="btn">
+              <i class="fas fa-redo"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="session-stats" style="background: #f0f8ff; border: 1px solid #b3d9ff; border-radius: 6px; padding: 1.5rem; text-align: center;">
+          <h3>Session Statistics</h3>
+          <div style="display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap;">
+            <div>
+              <div style="font-size: 2rem; font-weight: bold; color: #28a745;" id="completedSessions">0</div>
+              <div style="color: #666;">Completed Sessions</div>
+            </div>
+            <div>
+              <div style="font-size: 2rem; font-weight: bold; color: #007bff;" id="totalWorkTime">0</div>
+              <div style="color: #666;">Total Work Time (min)</div>
+            </div>
+            <div>
+              <div style="font-size: 2rem; font-weight: bold; color: #dc3545;" id="totalBreakTime">0</div>
+              <div style="color: #666;">Total Break Time (min)</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Justin Robles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // DOM Elements
+    const workTimeInput = document.getElementById("workTime");
+    const breakTimeInput = document.getElementById("breakTime");
+    const longBreakTimeInput = document.getElementById("longBreakTime");
+    const sessionsUntilLongBreakInput = document.getElementById("sessionsUntilLongBreak");
+    const timerText = document.getElementById("timerText");
+    const sessionType = document.getElementById("sessionType");
+    const startBtn = document.getElementById("startBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const completedSessions = document.getElementById("completedSessions");
+    const totalWorkTime = document.getElementById("totalWorkTime");
+    const totalBreakTime = document.getElementById("totalBreakTime");
+    const status = document.getElementById("status");
+
+    let timer;
+    let isRunning = false;
+    let isPaused = false;
+    let currentTime = 25 * 60; // seconds
+    let isWorkSession = true;
+    let sessionCount = 0;
+    let stats = JSON.parse(localStorage.getItem("pomodoroStats")) || {
+      completedSessions: 0,
+      totalWorkTime: 0,
+      totalBreakTime: 0
+    };
+
+    // Load settings and stats
+    loadSettings();
+    updateStatsDisplay();
+
+    // Settings change handlers
+    [workTimeInput, breakTimeInput, longBreakTimeInput, sessionsUntilLongBreakInput].forEach(input => {
+      input.addEventListener("change", saveSettings);
+    });
+
+    // Start button
+    startBtn.addEventListener("click", () => {
+      if (!isRunning) {
+        startTimer();
+      } else if (isPaused) {
+        resumeTimer();
+      }
+    });
+
+    // Pause button
+    pauseBtn.addEventListener("click", () => {
+      if (isRunning && !isPaused) {
+        pauseTimer();
+      }
+    });
+
+    // Reset button
+    resetBtn.addEventListener("click", () => {
+      resetTimer();
+    });
+
+    // Functions
+    function startTimer() {
+      if (!isWorkSession) {
+        // Starting a break
+        const breakDuration = (sessionCount % sessionsUntilLongBreakInput.value === 0 && sessionCount > 0) ?
+          longBreakTimeInput.value * 60 : breakTimeInput.value * 60;
+        currentTime = breakDuration;
+        sessionType.textContent = (sessionCount % sessionsUntilLongBreakInput.value === 0 && sessionCount > 0) ?
+          "Long Break" : "Short Break";
+        sessionType.style.color = "#dc3545";
+      } else {
+        // Starting work
+        currentTime = workTimeInput.value * 60;
+        sessionType.textContent = "Work Session";
+        sessionType.style.color = "#28a745";
+      }
+
+      isRunning = true;
+      isPaused = false;
+      startBtn.disabled = true;
+      pauseBtn.disabled = false;
+      updateTimerDisplay();
+      timer = setInterval(updateTimer, 1000);
+      showStatus("Timer started!", "success");
+    }
+
+    function pauseTimer() {
+      isPaused = true;
+      clearInterval(timer);
+      startBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+      startBtn.disabled = false;
+      pauseBtn.disabled = true;
+      showStatus("Timer paused.", "processing");
+    }
+
+    function resumeTimer() {
+      isPaused = false;
+      timer = setInterval(updateTimer, 1000);
+      startBtn.disabled = true;
+      pauseBtn.disabled = false;
+      showStatus("Timer resumed!", "success");
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      isRunning = false;
+      isPaused = false;
+      isWorkSession = true;
+      sessionCount = 0;
+      currentTime = workTimeInput.value * 60;
+      updateTimerDisplay();
+      sessionType.textContent = "Work Session";
+      sessionType.style.color = "#28a745";
+      startBtn.innerHTML = '<i class="fas fa-play"></i> Start';
+      startBtn.disabled = false;
+      pauseBtn.disabled = true;
+      showStatus("Timer reset.", "success");
+    }
+
+    function updateTimer() {
+      currentTime--;
+      updateTimerDisplay();
+
+      if (currentTime <= 0) {
+        clearInterval(timer);
+        playNotification();
+
+        if (isWorkSession) {
+          // Work session completed
+          sessionCount++;
+          stats.completedSessions++;
+          stats.totalWorkTime += parseInt(workTimeInput.value);
+          isWorkSession = false;
+          showStatus("Work session completed! Time for a break.", "success");
+          alert("Work session completed! Take a break.");
+          startTimer(); // Auto-start break
+        } else {
+          // Break completed
+          stats.totalBreakTime += (sessionCount % sessionsUntilLongBreakInput.value === 0 && sessionCount > 0) ?
+            parseInt(longBreakTimeInput.value) : parseInt(breakTimeInput.value);
+          isWorkSession = true;
+          isRunning = false;
+          startBtn.disabled = false;
+          pauseBtn.disabled = true;
+          startBtn.innerHTML = '<i class="fas fa-play"></i> Start';
+          showStatus("Break completed! Ready for another work session.", "success");
+          alert("Break completed! Ready to work.");
+        }
+
+        saveStats();
+        updateStatsDisplay();
+      }
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(currentTime / 60);
+      const seconds = currentTime % 60;
+      timerText.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function playNotification() {
+      // Simple beep using Web Audio API
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        oscillator.frequency.value = 800;
+        oscillator.type = 'sine';
+
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.5);
+      } catch (e) {
+        // Fallback to alert if Web Audio not supported
+        console.log("Notification sound played");
+      }
+    }
+
+    function saveSettings() {
+      const settings = {
+        workTime: workTimeInput.value,
+        breakTime: breakTimeInput.value,
+        longBreakTime: longBreakTimeInput.value,
+        sessionsUntilLongBreak: sessionsUntilLongBreakInput.value
+      };
+      localStorage.setItem("pomodoroSettings", JSON.stringify(settings));
+    }
+
+    function loadSettings() {
+      const settings = JSON.parse(localStorage.getItem("pomodoroSettings"));
+      if (settings) {
+        workTimeInput.value = settings.workTime || 25;
+        breakTimeInput.value = settings.breakTime || 5;
+        longBreakTimeInput.value = settings.longBreakTime || 15;
+        sessionsUntilLongBreakInput.value = settings.sessionsUntilLongBreak || 4;
+      }
+      currentTime = workTimeInput.value * 60;
+      updateTimerDisplay();
+    }
+
+    function saveStats() {
+      localStorage.setItem("pomodoroStats", JSON.stringify(stats));
+    }
+
+    function updateStatsDisplay() {
+      completedSessions.textContent = stats.completedSessions;
+      totalWorkTime.textContent = stats.totalWorkTime;
+      totalBreakTime.textContent = stats.totalBreakTime;
+    }
+
+    // Helper function to show status messages
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = "";
+
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+  </script>
+</body>
+
+</html>
